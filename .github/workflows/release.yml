@@ -2,9 +2,10 @@
 # Publishes every target (jvm, wasmJs, iosArm64, iosSimulatorArm64, android) to Maven Central as
 # com.plusauri:ui-kit, signed.
 #
-# The Central upload stops at "validated" in the Central Portal (central.sonatype.com →
-# Deployments): a person presses Publish there, or Drop. A version published on Central is
-# permanent, so a fix is always the next version.
+# Started by scripts/release.sh <version> --go, which tags, approves the release environment and watches
+# to the end, so nobody opens GitHub or the Central Portal. A tag uploads and publishes in one step
+# (publishAndReleaseToMavenCentral). A version published on Central is permanent, so a fix is always the
+# next version.
 #
 # Run by hand (Actions → Release → Run workflow) it is a dry run: the Central upload only, for the
 # version the chosen branch's build says, to be inspected in the Portal and dropped (not
@@ -19,7 +20,7 @@
 # Portal user token) and SIGNING_IN_MEMORY_KEY / SIGNING_IN_MEMORY_KEY_PASSWORD (the release key,
 # "Plusauri Releases", fingerprint 1D3AD54F1509F3748C778A7937E2D16D15C4D9F8, on keyserver.ubuntu.com).
 #
-# The `release` environment needs a maintainer's approval before the job starts, and only a `v*`
+# The `release` environment needs a reviewer's approval before the job starts (scripts/release.sh gives it through the API), and only a `v*`
 # tag or `main` may use it. Only admins may create, move or delete a `v*` tag (a tag ruleset).
 #
 # macOS, because the iOS klibs are built on a Mac.
@@ -67,4 +68,5 @@ jobs:
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
-        run: ./gradlew publishToMavenCentral
+        # A tag uploads and publishes in one step; a hand-run dry run uploads only, to be dropped in the Portal.
+        run: ./gradlew ${{ github.event_name == 'push' && 'publishAndReleaseToMavenCentral' || 'publishToMavenCentral' }}
