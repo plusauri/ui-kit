@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -44,7 +45,35 @@ fun CopyableTooltipBody(
         title.takeIf { it.isNotBlank() },
         detail?.takeIf { it.isNotBlank() },
     ).joinToString("\n\n")
+    CopyableTooltipBody(title = title, copyText = { copyText }, modifier = modifier, accent = accent) {
+        if (!detail.isNullOrBlank()) {
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = LocalContentColor.current.copy(alpha = 0.92f),
+            )
+        }
+    }
+}
 
+/**
+ * [CopyableTooltipBody] with a composed body in place of a [String] detail: a small table of facts,
+ * say, or anything else a plain paragraph cannot lay out. The card keeps the shared chrome (title,
+ * the copy button pinned top-right, the same padding and spacing), so a card with a table reads as
+ * the same card as one with a sentence.
+ *
+ * @param copyText What the copy button copies: the title and a plain-text form of [content], which
+ *                 the caller owns because only it knows how its body reads as text.
+ * @param content  The body, stacked under the title row with the shared 4 dp spacing.
+ */
+@Composable
+fun CopyableTooltipBody(
+    title: String,
+    copyText: () -> String,
+    modifier: Modifier = Modifier,
+    accent: Color? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     // Text selection works only when the enclosing card does not disable it: pass
     // `selectable = true` to [TooltipCard] (an `interactive` [HoverTooltip] does by default). A
     // [HoverDetailPopup] card disables selection, so there the copy button is the only way out. The
@@ -76,17 +105,11 @@ fun CopyableTooltipBody(
                     modifier = Modifier.weight(1f),
                 )
                 CopyIconButton(
-                    textToCopy = { copyText },
+                    textToCopy = copyText,
                     contentColor = LocalContentColor.current,
                 )
             }
-            if (!detail.isNullOrBlank()) {
-                Text(
-                    text = detail,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = LocalContentColor.current.copy(alpha = 0.92f),
-                )
-            }
+            content()
         }
     }
 }
