@@ -130,3 +130,23 @@ fun DescriptionInfoChip(
         InfoChip(text = AnnotatedString(label), style = style, kind = InfoChipKind.Description)
     }
 }
+
+/**
+ * [DescriptionInfoChip] with a styled [description]: a long explanation whose key phrases are bold
+ * or italic. Same pill, same card; the card's copy button copies the plain text.
+ */
+@Composable
+fun DescriptionInfoChip(
+    label: String,
+    description: AnnotatedString,
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.bodyMedium,
+) {
+    HoverDetailPopup(
+        detail = { CopyableTooltipBody(title = label, detail = description) },
+        modifier = modifier,
+        options = DescriptionCardOptions,
+    ) {
+        InfoChip(text = AnnotatedString(label), style = style, kind = InfoChipKind.Description)
+    }
+}

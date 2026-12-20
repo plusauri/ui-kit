@@ -2,6 +2,9 @@ package plusauri.ui
 
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
@@ -245,7 +248,14 @@ fun ToggleImageButton(
      * equal-width column. Centered by default; a column passes [Alignment.CenterStart] so the marks line up.
      */
     faceAlignment: Alignment = Alignment.Center,
+    /**
+     * Whether a [ButtonImage.Unicode] label cut short by its ellipsis shows its full text on hover.
+     * False where the caller already puts a tip on the button ([MultiButtonSelect]'s `tooltips`),
+     * so the two never stack.
+     */
+    tipWhenCut: Boolean = true,
 ) {
+    var labelCut by remember { mutableStateOf(false) }
     require(selectionMark == SelectionMark.None || widthMode == ToggleButtonWidth.Fit) {
         "selectionMark needs ToggleButtonWidth.Fit — a square toggle has no room beside its glyph"
     }
@@ -324,10 +334,20 @@ fun ToggleImageButton(
             ) {
                 val image: @Composable () -> Unit = {
                     when (val img = buttonData.buttonImage) {
-                        is ButtonImage.Unicode -> Text(
-                            img.text.withFlagEmojiFont(LocalFlagEmojiFont.current),
-                            style = textStyle,
-                        )
+                        // One line, always: a Fit button has a fixed height, so a wrapped label
+                        // spills over its own underbar. A label cut short names itself in full on
+                        // hover; the tip sleeps while the label fits, and stays in the tree either
+                        // way so a label that starts to fit or stops does not rebuild the button.
+                        is ButtonImage.Unicode -> HoverTooltip(text = if (labelCut && tipWhenCut) img.text else "") {
+                            Text(
+                                img.text.withFlagEmojiFont(LocalFlagEmojiFont.current),
+                                style = textStyle,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
+                                onTextLayout = { labelCut = it.hasVisualOverflow },
+                            )
+                        }
                         is ButtonImage.Content -> img.composable()
                         is ButtonImage.ContentPair ->
                             if (isSelected) img.selected() else img.deselected()

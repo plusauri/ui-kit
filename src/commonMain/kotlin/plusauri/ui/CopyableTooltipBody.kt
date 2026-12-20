@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -47,6 +48,32 @@ fun CopyableTooltipBody(
     ).joinToString("\n\n")
     CopyableTooltipBody(title = title, copyText = { copyText }, modifier = modifier, accent = accent) {
         if (!detail.isNullOrBlank()) {
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = LocalContentColor.current.copy(alpha = 0.92f),
+            )
+        }
+    }
+}
+
+/**
+ * [CopyableTooltipBody] with a styled [detail]: bold or italic runs in a teaching paragraph. The
+ * copy button copies the plain text.
+ */
+@Composable
+fun CopyableTooltipBody(
+    title: String,
+    detail: AnnotatedString,
+    modifier: Modifier = Modifier,
+    accent: Color? = null,
+) {
+    val copyText = listOfNotNull(
+        title.takeIf { it.isNotBlank() },
+        detail.text.takeIf { it.isNotBlank() },
+    ).joinToString("\n\n")
+    CopyableTooltipBody(title = title, copyText = { copyText }, modifier = modifier, accent = accent) {
+        if (detail.isNotBlank()) {
             Text(
                 text = detail,
                 style = MaterialTheme.typography.bodySmall,

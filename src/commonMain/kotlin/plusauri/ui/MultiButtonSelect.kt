@@ -623,6 +623,7 @@ fun MultiButtonSelect(
                 deselectedAccent = slotAccents?.getOrNull(i)?.deselected,
                 selectionMark = selectionMark,
                 folded = foldedMask?.getOrNull(i) ?: false,
+                tipWhenCut = tips == null,
                 // An aligned list of side-toolbar buttons reads down its marks, so their faces start at one edge.
                 faceAlignment = if (equalSlots && (buttonBarSide == ViewSide.Left || buttonBarSide == ViewSide.Right)) {
                     Alignment.CenterStart
