@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -13,7 +14,7 @@ import androidx.compose.ui.graphics.Color
  * Border of a canvas-drawn card (Family A), and of the Compose [TooltipCard]'s frosted variant, so
  * the two look like one object.
  */
-val ChartTipBorder = Color(0xFFBDBDBD.toInt())
+public val ChartTipBorder: Color = Color(0xFFBDBDBD.toInt())
 
 /**
  * Frosted paper — bars and axes show through; text stays on a light wash.
@@ -27,10 +28,10 @@ val ChartTipBorder = Color(0xFFBDBDBD.toInt())
  * Deliberately light in both themes: the card is paper laid over the plot, not a themed surface.
  * [HoverTooltip] `frosted = true` uses this same fill so a Compose tip over a chart can be see-through.
  */
-val ChartTipFill = Color.White.copy(alpha = 0.88f)
+public val ChartTipFill: Color = Color.White.copy(alpha = 0.88f)
 
 /** Ink for hover-card text. One definition; see [ChartTipFill]. */
-val ChartTipInk = Color(0xFF121212)
+public val ChartTipInk: Color = Color(0xFF121212)
 
 /**
  * Dwell on the same data point (a bar, a dot, a row) before the card latches (see [TipPlacement]
@@ -42,7 +43,7 @@ val ChartTipInk = Color(0xFF121212)
  * following the pointer and repaints in the frozen fill ([tipFrozenFill]), so the reader can see it
  * has settled. A move away releases it.
  */
-const val ChartTipCopyLatchMs = 400L
+public const val ChartTipCopyLatchMs: Long = 400L
 
 /**
  * **At most one hover card at a time.** A host's canvas layers claim on Move/Enter;
@@ -56,18 +57,22 @@ const val ChartTipCopyLatchMs = 400L
  * [LocalChartTipOwner], a [staticCompositionLocalOf] rather than a top-level `object`, so a second
  * window or a test can scope its own instance.
  */
-class ChartTipOwner {
+public class ChartTipOwner {
     private var current by mutableStateOf<Any?>(null)
 
-    fun claim(token: Any) {
+    /** Makes [token] the one card on screen; every other holder closes. */
+    public fun claim(token: Any) {
         if (current !== token) current = token
     }
 
-    fun release(token: Any) {
+    /** Gives up the slot, if [token] still holds it. A closing card calls this. */
+    public fun release(token: Any) {
         if (current === token) current = null
     }
 
-    fun holds(token: Any): Boolean = current === token
+    /** True while [token] is the one card on screen; a card that reads false closes. */
+    public fun holds(token: Any): Boolean = current === token
 }
 
-val LocalChartTipOwner = staticCompositionLocalOf { ChartTipOwner() }
+/** The window's [ChartTipOwner]. The default is one per composition root; a host may provide its own. */
+public val LocalChartTipOwner: ProvidableCompositionLocal<ChartTipOwner> = staticCompositionLocalOf { ChartTipOwner() }

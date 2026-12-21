@@ -45,17 +45,17 @@ import androidx.compose.ui.platform.testTag
  *
  * The query side (finding a node by tag and acting on it) lives in the host's own test helpers.
  */
-fun Modifier.fieldTag(path: String): Modifier = this.testTag(path).jumpTarget(path)
+public fun Modifier.fieldTag(path: String): Modifier = this.testTag(path).jumpTarget(path)
 
 /** Sub-part tags of a compound control (see [fieldTag]). */
-object FieldTagPart {
-    const val Value = "value"
-    const val Currency = "currency"
-    const val Year = "year"
+public object FieldTagPart {
+    public const val Value: String = "value"
+    public const val Currency: String = "currency"
+    public const val Year: String = "year"
 }
 
 /** `"$path.$part"`, or null when [path] is null — for compound controls with optional tagging. */
-fun fieldTagPart(path: String?, part: String): String? = path?.let { "$it.$part" }
+public fun fieldTagPart(path: String?, part: String): String? = path?.let { "$it.$part" }
 
 /**
  * The tag of **one option** of a choice control: `"$path[$key]"`.
@@ -73,7 +73,7 @@ fun fieldTagPart(path: String?, part: String): String? = path?.let { "$it.$part"
  *
  * The host's test helpers query by this form to pick an option.
  */
-fun fieldOption(path: String, key: String): String = "$path[$key]"
+public fun fieldOption(path: String, key: String): String = "$path[$key]"
 
 /** [fieldOption], or null when [path] is null — for controls with optional tagging. */
-fun fieldOptionOrNull(path: String?, key: String): String? = path?.let { fieldOption(it, key) }
+public fun fieldOptionOrNull(path: String?, key: String): String? = path?.let { fieldOption(it, key) }

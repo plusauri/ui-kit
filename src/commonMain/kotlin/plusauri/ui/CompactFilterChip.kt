@@ -24,27 +24,27 @@ import plusauri.ui.MultiButtonSelectDefaults
  * Height and content insets come from [MultiButtonSelectDefaults]' compact values so chip rows and
  * [MultiButtonSelect] toggle rows stay one knob — same single-source-of-truth idea as [CompactButtonDefaults].
  */
-object CompactFilterChipDefaults {
+public object CompactFilterChipDefaults {
     /** Target chip height — [MultiButtonSelectDefaults.CompactHeight] (28.dp). */
-    val Height: Dp = MultiButtonSelectDefaults.CompactHeight
+    public val Height: Dp = MultiButtonSelectDefaults.CompactHeight
 
     /** Horizontal gap between chips in a row / FlowRow. */
-    val HorizontalGap: Dp = 4.dp
+    public val HorizontalGap: Dp = 4.dp
 
     /** Vertical gap when a chip FlowRow wraps. */
-    val VerticalGap: Dp = 4.dp
+    public val VerticalGap: Dp = 4.dp
 
     /**
      * Trailing pad under a chip FlowRow (e.g. a filter row above a chart) — tight so the band
      * does not read as an airy strip under the chips.
      */
-    val RowBottomPadding: Dp = 4.dp
+    public val RowBottomPadding: Dp = 4.dp
 
     /** Horizontal inset for hand-rolled compact chips (Surface + Row), matching MultiButtonSelect. */
-    val ContentHorizontalPadding: Dp = MultiButtonSelectDefaults.CompactHorizontalPadding
+    public val ContentHorizontalPadding: Dp = MultiButtonSelectDefaults.CompactHorizontalPadding
 
     /** Vertical inset for hand-rolled compact chips. */
-    val ContentVerticalPadding: Dp = MultiButtonSelectDefaults.CompactVerticalPadding
+    public val ContentVerticalPadding: Dp = MultiButtonSelectDefaults.CompactVerticalPadding
 }
 
 /**
@@ -55,7 +55,7 @@ object CompactFilterChipDefaults {
  * Prefer this over a raw [FilterChip] whenever the chip sits in a dense toggle row.
  */
 @Composable
-fun CompactFilterChip(
+public fun CompactFilterChip(
     selected: Boolean,
     onClick: () -> Unit,
     label: @Composable () -> Unit,

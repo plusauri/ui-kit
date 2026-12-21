@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ScrollState
@@ -103,7 +104,7 @@ import kotlinx.coroutines.launch
  *                  edge pairs a gutter with [bleedEnd] so the thumb sits in the dialog's margin.
  */
 @Composable
-fun FadingScrollColumn(
+public fun FadingScrollColumn(
     modifier: Modifier = Modifier,
     fadeColor: Color = MaterialTheme.colorScheme.surface,
     fadeHeight: Dp = 32.dp,
@@ -176,7 +177,7 @@ fun FadingScrollColumn(
  * but only a thumb says how far, and lets the reader grab it.
  */
 @Composable
-fun RailPanelScrollColumn(
+public fun RailPanelScrollColumn(
     modifier: Modifier = Modifier,
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
     content: @Composable ColumnScope.() -> Unit,
@@ -201,7 +202,7 @@ fun RailPanelScrollColumn(
  * hover cards have padding for it.
  */
 @Composable
-fun ScrollbarBox(
+public fun ScrollbarBox(
     scrollState: ScrollState,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
@@ -277,7 +278,7 @@ private fun DrawScope.drawTopChevron(cueColor: Color) {
  * button below the fold (a dialog's OK, say) can be lost with nothing on screen to say it scrolls.
  */
 @Composable
-fun BoxScope.ScrollbarThumb(scrollState: ScrollState) {
+public fun BoxScope.ScrollbarThumb(scrollState: ScrollState) {
     val mode = LocalScrollbarMode.current
     if (scrollState.maxValue <= 0 || mode == ScrollbarMode.Never) return
     val color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -364,7 +365,7 @@ private fun Density.thumbGeometry(viewport: Float, scrollState: ScrollState): Th
  * would otherwise take the key, never sees it. The arrows stay with the fields: a number field
  * steps its value with them.
  */
-fun Modifier.scrollPageKeys(scrollState: ScrollState, scope: CoroutineScope): Modifier =
+public fun Modifier.scrollPageKeys(scrollState: ScrollState, scope: CoroutineScope): Modifier =
     onPreviewKeyEvent { event ->
         if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
         val direction = when (event.key) {
@@ -386,7 +387,7 @@ private const val SCROLL_PAGE_FRACTION: Float = 0.85f
  * there. The one implementation: [FadingScrollColumn] draws through it, and a host's own
  * scrolling pane can too, so every bottom cue looks the same.
  */
-fun DrawScope.drawBottomScrollCue(
+public fun DrawScope.drawBottomScrollCue(
     fadeColor: Color,
     fadeHeightPx: Float,
     chevron: Boolean,
@@ -425,15 +426,17 @@ fun DrawScope.drawBottomScrollCue(
  * scroller's own bottom fade down while it rides. The card draws its own "more below" cue
  * above itself; the scroller's fade would otherwise wash out the card's bottom row.
  */
-class BottomFadeStandDown {
-    var active by mutableStateOf(false)
+public class BottomFadeStandDown {
+    /** True while a card hangs above the scroller's bottom edge; the fade stands down. */
+    public var active: Boolean by mutableStateOf(false)
 }
 
-val LocalBottomFadeStandDown = staticCompositionLocalOf<BottomFadeStandDown?> { null }
+/** The nearest [FadingScrollColumn]'s [BottomFadeStandDown], or null outside one. */
+public val LocalBottomFadeStandDown: ProvidableCompositionLocal<BottomFadeStandDown?> = staticCompositionLocalOf<BottomFadeStandDown?> { null }
 
 /** The chevron's ink in [drawBottomScrollCue]. */
 @Composable
-fun scrollCueColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+public fun scrollCueColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
 
 /**
  * When the [ScrollbarThumb]s show, typically a user setting. Every thumb reads
@@ -443,7 +446,7 @@ fun scrollCueColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(al
  * the reader who may not know a panel scrolls, so their scrollbars always show; an experienced user
  * knows, and gets the quieter macOS habit.
  */
-enum class ScrollbarMode {
+public enum class ScrollbarMode {
     /** Shown whenever the content overflows. */
     Always,
 
@@ -454,13 +457,13 @@ enum class ScrollbarMode {
     Never,
     ;
 
-    companion object {
-        fun defaultFor(powerUser: Boolean): ScrollbarMode = if (powerUser) WhileScrolling else Always
+    public companion object {
+        public fun defaultFor(powerUser: Boolean): ScrollbarMode = if (powerUser) WhileScrolling else Always
     }
 }
 
 /** The person's [ScrollbarMode], already resolved against any default. The host provides it. */
-val LocalScrollbarMode = compositionLocalOf { ScrollbarMode.Always }
+public val LocalScrollbarMode: ProvidableCompositionLocal<ScrollbarMode> = compositionLocalOf { ScrollbarMode.Always }
 
 /**
  * The end gutter a column keeps for its thumb: [SCROLLBAR_HIT_WIDTH], or nothing when scrollbars
@@ -498,7 +501,7 @@ private const val SCROLLBAR_THUMB_ACTIVE_ALPHA: Float = 0.7f
  * under a typical 16 dp content padding, so it never covers a control. Also the gutter a column
  * reserves when its content runs to the edge ([RailPanelScrollColumn], a padded dialog).
  */
-val SCROLLBAR_HIT_WIDTH: Dp = 12.dp
+public val SCROLLBAR_HIT_WIDTH: Dp = 12.dp
 
 /**
  * Lets a child extend [amount] past its parent's end edge — into padding the parent applied —
@@ -507,7 +510,7 @@ val SCROLLBAR_HIT_WIDTH: Dp = 12.dp
  * pads its own content back by the same [scrollbarGutter][FadingScrollColumn], so the text stays
  * aligned with the header and the floating thumb rides in the margin, at the dialog's edge.
  */
-fun Modifier.bleedEnd(amount: Dp): Modifier = layout { measurable, constraints ->
+public fun Modifier.bleedEnd(amount: Dp): Modifier = layout { measurable, constraints ->
     val extra = amount.roundToPx()
     val placeable = measurable.measure(
         constraints.copy(

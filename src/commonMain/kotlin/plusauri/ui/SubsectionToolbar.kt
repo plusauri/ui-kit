@@ -18,15 +18,15 @@ import org.jetbrains.compose.resources.painterResource
  * and `buttonSize = [ButtonSize]`, and build each [ButtonData.buttonImage] via
  * [subsectionToolbarIcon] so icon pitch, surface size, and art fill stay consistent.
  */
-object SubsectionToolbar {
+public object SubsectionToolbar {
     /** Clickable [ToggleImageButton] surface (and selection indicator width). */
-    val ButtonSize: Dp = 58.dp
+    public val ButtonSize: Dp = 58.dp
 
     /** Icon art inside the surface — a slight inset so the plate's rim reads. */
-    val IconSize: Dp = 55.dp
+    internal val IconSize: Dp = 55.dp
 
     /** Gap between equal-width toolbar slots. */
-    val SlotSpacing: Dp = 4.dp
+    internal val SlotSpacing: Dp = 4.dp
 }
 
 /**
@@ -35,7 +35,7 @@ object SubsectionToolbar {
  * tip when its toolbar passes none ([ButtonData.hoverName]). Not itself a composable entrypoint — the
  * [ButtonImage.Content] lambda is composed later by [ToggleImageButton].
  */
-fun subsectionToolbarIcon(
+public fun subsectionToolbarIcon(
     drawable: DrawableResource,
     contentDescription: String,
     iconSize: Dp = SubsectionToolbar.IconSize,
@@ -48,7 +48,8 @@ fun subsectionToolbarIcon(
     )
 }
 
-fun subsectionToolbarIcon(
+/** [subsectionToolbarIcon] for a vector icon, such as a Material icon, in place of a drawable resource. */
+public fun subsectionToolbarIcon(
     imageVector: ImageVector,
     contentDescription: String,
     iconSize: Dp = SubsectionToolbar.IconSize,

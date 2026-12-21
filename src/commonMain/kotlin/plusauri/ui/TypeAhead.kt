@@ -39,7 +39,7 @@ import kotlin.time.TimeSource
  *
  * @param timeout silence after which the buffer resets; the native convention is about a second.
  */
-class TypeAheadMatcher(
+public class TypeAheadMatcher(
     private val timeSource: TimeSource = TimeSource.Monotonic,
     private val timeout: Duration = 1.seconds,
 ) {
@@ -47,9 +47,9 @@ class TypeAheadMatcher(
     private var lastTyped: TimeMark? = null
 
     /** What has been typed so far in this burst — for tests and diagnostics. */
-    val prefix: String get() = buffer
+    public val prefix: String get() = buffer
 
-    fun reset() {
+    public fun reset() {
         buffer = ""
         lastTyped = null
     }
@@ -60,11 +60,11 @@ class TypeAheadMatcher(
      * already through [typeAheadText]; [current] is the highlighted option, or null when the picker
      * has no selection yet.
      */
-    fun onChar(char: Char, texts: List<String>, current: Int?): Int? =
+    internal fun onChar(char: Char, texts: List<String>, current: Int?): Int? =
         onChar(char, texts.size, current) { i, needle -> texts[i].startsWith(needle) }
 
     /** [onChar] over [SelectOption]s, which can each answer to more than one text. */
-    fun onCharOption(char: Char, options: List<SelectOption>, current: Int?): Int? {
+    public fun onCharOption(char: Char, options: List<SelectOption>, current: Int?): Int? {
         val texts = options.map { it.typeAheadTexts() }
         return onChar(char, options.size, current) { i, needle -> texts[i].any { it.startsWith(needle) } }
     }
@@ -73,7 +73,7 @@ class TypeAheadMatcher(
      * The general form: [matches] says whether option [i] starts with the needle. The buffer and
      * timing rules live here once, whatever a caller decides "starts with" consults.
      */
-    fun onChar(char: Char, count: Int, current: Int?, matches: (i: Int, needle: String) -> Boolean): Int? {
+    internal fun onChar(char: Char, count: Int, current: Int?, matches: (i: Int, needle: String) -> Boolean): Int? {
         val stale = lastTyped?.let { it.elapsedNow() > timeout } ?: true
         if (stale) buffer = ""
         lastTyped = timeSource.markNow()
@@ -110,7 +110,7 @@ class TypeAheadMatcher(
  * `🇩🇪` flag, a `●` marker, a `🛒`), then lowercased. A label that is nothing but glyphs matches
  * nothing rather than everything.
  */
-fun typeAheadText(label: String): String =
+public fun typeAheadText(label: String): String =
     label.trimStart { !it.isLetterOrDigit() }.lowercase()
 
 /**
@@ -118,7 +118,7 @@ fun typeAheadText(label: String): String =
  * after [from] that starts with [c], wrapping, or before it when [backward]. [from] -1 starts at the
  * top. Null when none does. Useful for a list or a grid of cards that jumps by first letter.
  */
-fun nextLabelStarting(labels: List<String>, from: Int, c: Char, backward: Boolean = false): Int? {
+public fun nextLabelStarting(labels: List<String>, from: Int, c: Char, backward: Boolean = false): Int? {
     if (labels.isEmpty()) return null
     val step = if (backward) -1 else 1
     val needle = c.lowercaseChar()
@@ -141,7 +141,7 @@ internal fun SelectOption.typeAheadTexts(): List<String> = when (this) {
  * control character. Space is deliberately excluded — on a focused option it commits, as it always
  * has, and no option label needs a space to be told apart.
  */
-fun KeyEvent.typeAheadChar(): Char? {
+public fun KeyEvent.typeAheadChar(): Char? {
     if (type != KeyEventType.KeyDown) return null
     if (isCtrlPressed || isMetaPressed || isAltPressed) return null
     return typedCharOf(utf16CodePoint)
@@ -165,7 +165,7 @@ internal fun typedCharOf(codePoint: Int): Char? {
  * A letter or digit typed with no Ctrl/Alt/Cmd — the only keys a chip row or a keyboard walk of a
  * form searches by. Punctuation (`?`) and everything else goes on to whoever else wants it.
  */
-fun KeyEvent.typeAheadLetter(): Char? = typeAheadChar()?.takeIf { it.isLetterOrDigit() }
+public fun KeyEvent.typeAheadLetter(): Char? = typeAheadChar()?.takeIf { it.isLetterOrDigit() }
 
 /**
  * `!` — Shift-1 on a US layout — the All / Clear toggle on a bulk chip row.
@@ -173,7 +173,7 @@ fun KeyEvent.typeAheadLetter(): Char? = typeAheadChar()?.takeIf { it.isLetterOrD
  * [typeAheadLetter] never reads it (punctuation), so it cannot collide with a letter search.
  * A synthetic test key carries no character; Shift-1 is that `!` when the code point is absent.
  */
-fun KeyEvent.isBang(): Boolean {
+public fun KeyEvent.isBang(): Boolean {
     if (type != KeyEventType.KeyDown) return false
     if (isCtrlPressed || isAltPressed || isMetaPressed) return false
     val ch = typedCharOf(utf16CodePoint)
@@ -198,7 +198,7 @@ fun KeyEvent.isBang(): Boolean {
  * One group can span several toolbars that read as one row: each registers its buttons under a
  * [slot], and matching runs over the slots in order. A toolbar with no group gets its own.
  */
-class ButtonTypeAhead {
+public class ButtonTypeAhead {
     internal class Button(val text: String, val focus: FocusRequester)
 
     private val slots = mutableMapOf<Int, List<Button>>()

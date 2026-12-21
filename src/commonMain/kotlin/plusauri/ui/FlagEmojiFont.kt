@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.AnnotatedString
@@ -13,7 +14,7 @@ import androidx.compose.ui.text.font.FontFamily
  * the kit ships no emoji font at all, so a web host must load an emoji font with flag ligatures
  * itself (registered as a fallback font family) for flags to draw there.
  */
-val LocalFlagEmojiFont = staticCompositionLocalOf<FontFamily?> { null }
+public val LocalFlagEmojiFont: ProvidableCompositionLocal<FontFamily?> = staticCompositionLocalOf<FontFamily?> { null }
 
 /**
  * On Windows, provide [LocalFlagEmojiFont] for [content]; a pass-through everywhere else. The
@@ -25,7 +26,7 @@ val LocalFlagEmojiFont = staticCompositionLocalOf<FontFamily?> { null }
  * and the host supplies its own emoji font.
  */
 @Composable
-expect fun ProvideFlagEmojiFont(content: @Composable () -> Unit)
+internal expect fun ProvideFlagEmojiFont(content: @Composable () -> Unit)
 
 /**
  * Paint each flag emoji in [family]. A no-op when [family] is null, so call sites can
@@ -34,7 +35,7 @@ expect fun ProvideFlagEmojiFont(content: @Composable () -> Unit)
  * The span covers only the two regional indicators. The flags font has no Latin and no
  * other emoji, so it must not become the font for the rest of the string.
  */
-fun String.withFlagEmojiFont(family: FontFamily?): AnnotatedString {
+public fun String.withFlagEmojiFont(family: FontFamily?): AnnotatedString {
     if (family == null) return AnnotatedString(this)
     return AnnotatedString(this).withFlagEmojiFont(family)
 }
@@ -49,7 +50,7 @@ fun String.withFlagEmojiFont(family: FontFamily?): AnnotatedString {
  * the flags font. Without that glyph, fallback splits the run on the missing
  * code point and the second indicator is drawn from the next face.
  */
-fun AnnotatedString.withFlagEmojiFont(family: FontFamily?): AnnotatedString {
+public fun AnnotatedString.withFlagEmojiFont(family: FontFamily?): AnnotatedString {
     if (family == null) return this
     val ranges = flagEmojiRanges(text)
     if (ranges.isEmpty()) return this
@@ -74,7 +75,7 @@ private const val FlagRunKeeper = "\u2060"
  * Half-open UTF-16 ranges of flag pairs (two regional indicators in a row).
  * One indicator is a surrogate pair, so a flag is four `Char`s.
  */
-fun flagEmojiRanges(text: String): List<Pair<Int, Int>> {
+internal fun flagEmojiRanges(text: String): List<Pair<Int, Int>> {
     val ranges = ArrayList<Pair<Int, Int>>()
     var i = 0
     while (i < text.length) {

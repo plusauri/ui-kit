@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.foundation.focusable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,15 +33,15 @@ import androidx.compose.ui.focus.onFocusChanged
  * and each pill its own, so the pills read as a row of "next" buttons rather than one label about
  * the first.
  */
-data class MissingFieldPointer(
+public data class MissingFieldPointer(
     val revealed: Set<String> = emptySet(),
     val target: String? = null,
     val generation: Int = 0,
     /** Where the host learns which pointable field holds focus, for a "next missing field" key. */
     val focus: MissingFieldFocus? = null,
 ) {
-    companion object {
-        val None: MissingFieldPointer = MissingFieldPointer()
+    public companion object {
+        public val None: MissingFieldPointer = MissingFieldPointer()
     }
 }
 
@@ -49,19 +50,19 @@ data class MissingFieldPointer(
  * [pointAtMissingField] as focus moves. A host that offers a "next missing field" shortcut reads
  * it to pick the first missing field that is not this one. Plain, not state: nothing draws from it.
  */
-class MissingFieldFocus {
-    var label: String? = null
+public class MissingFieldFocus {
+    public var label: String? = null
 }
 
 /**
  * The open form's [MissingFieldPointer], provided by the host; [MissingFieldPointer.None] outside
  * one.
  */
-val LocalMissingFieldPointer = compositionLocalOf { MissingFieldPointer.None }
+public val LocalMissingFieldPointer: ProvidableCompositionLocal<MissingFieldPointer> = compositionLocalOf { MissingFieldPointer.None }
 
 /** True when [label] is one of the fields OK has been asked to point at. */
 @Composable
-fun isMissingFieldPointed(label: String?): Boolean {
+public fun isMissingFieldPointed(label: String?): Boolean {
     if (label.isNullOrEmpty()) return false
     return label in LocalMissingFieldPointer.current.revealed
 }
@@ -80,7 +81,7 @@ fun isMissingFieldPointed(label: String?): Boolean {
  * callers can pass a label that is only sometimes set.
  */
 @Composable
-fun Modifier.pointAtMissingField(label: String?, focusHost: Boolean = false): Modifier {
+public fun Modifier.pointAtMissingField(label: String?, focusHost: Boolean = false): Modifier {
     val pointer = LocalMissingFieldPointer.current
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(pointer.generation) {
@@ -114,5 +115,5 @@ fun Modifier.pointAtMissingField(label: String?, focusHost: Boolean = false): Mo
  * beside OK. Touch is the existing gate; pointing is the on-demand middle setting: the field
  * lights up when the user reaches for the dead button.
  */
-fun missingFieldIsError(unanswered: Boolean, touched: Boolean, pointed: Boolean): Boolean =
+public fun missingFieldIsError(unanswered: Boolean, touched: Boolean, pointed: Boolean): Boolean =
     unanswered && (touched || pointed)

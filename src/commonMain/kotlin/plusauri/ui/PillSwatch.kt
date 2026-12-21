@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
  * [ActionPill] and [InfoChip] so every pill's key reads the same.
  */
 @Composable
-fun PillSwatch(
+public fun PillSwatch(
     color: Color,
     glyph: String?,
     size: Dp = 10.dp,

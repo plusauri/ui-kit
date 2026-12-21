@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
  *                 default button.
  */
 @Composable
-fun TipIconButton(
+public fun TipIconButton(
     tip: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,

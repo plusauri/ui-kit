@@ -11,7 +11,7 @@ package plusauri.ui
  *   of a sequence (one stage of a multi-stage editor, say). Its own value rather than a recolor of
  *   [Nested], so ordinary nested bars keep their peach.
  */
-enum class CollapsibleHeaderChrome {
+public enum class CollapsibleHeaderChrome {
     Section,
     Nested,
     Phase,

@@ -16,10 +16,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -27,7 +25,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.ClipboardManager
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -40,7 +37,7 @@ import kotlinx.coroutines.delay
  * (wasm/browser: permission denied / non-secure context / user gesture lost) instead of throwing
  * through the pointer pipeline as an uncaught runtime error.
  */
-fun trySetClipboardText(clipboard: ClipboardManager, text: String): Boolean =
+public fun trySetClipboardText(clipboard: ClipboardManager, text: String): Boolean =
     try {
         clipboard.setText(AnnotatedString(text))
         true
@@ -61,16 +58,13 @@ fun trySetClipboardText(clipboard: ClipboardManager, text: String): Boolean =
  *
  * @param textToCopy computed lazily on click, so callers can assemble the payload (often Markdown)
  *   from live state without rebuilding it every recomposition.
- * @param contentColor Currently unused: the idle glyph ([LocalCopyGlyph]) draws in its own colors,
- *   and the check uses the theme primary.
  */
 @Composable
-fun CopyIconButton(
+public fun CopyIconButton(
     textToCopy: () -> String,
     modifier: Modifier = Modifier,
     contentDescription: String = LocalCopyWords.current.copy,
     copiedDescription: String = LocalCopyWords.current.copied,
-    @Suppress("UNUSED_PARAMETER") contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     /** Told after a **successful** copy — for a host whose next step follows it (close a menu). */
     onCopied: () -> Unit = {},
 ) {

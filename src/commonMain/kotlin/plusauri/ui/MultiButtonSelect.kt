@@ -15,12 +15,10 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
@@ -55,7 +53,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Spacer
 
 /*
@@ -72,7 +69,7 @@ import androidx.compose.foundation.layout.Spacer
  */
 
 /** Which side of the panel area the button toolbar sits on. */
-enum class ViewSide { Top, Right, Bottom, Left }
+public enum class ViewSide { Top, Right, Bottom, Left }
 
 /**
  * Per-slot color for a [MultiButtonSelect] toggle — one for each state.
@@ -94,7 +91,7 @@ enum class ViewSide { Top, Right, Bottom, Left }
  * Color is never the *only* channel: the toggles carry their labels, and the selected slot keeps
  * its underbar. That is what makes the ladder survive a reader who cannot separate the hues.
  */
-data class MbsSlotAccent(val selected: Color, val deselected: Color? = null)
+public data class MbsSlotAccent(val selected: Color, val deselected: Color? = null)
 
 /**
  * Optional bulk affordance beside a multi-toggle row.
@@ -107,7 +104,7 @@ data class MbsSlotAccent(val selected: Color, val deselected: Color? = null)
  *
  * See [AllAndClear] for why both actions are shown at once rather than one at a time.
  */
-enum class MbsBulkControl {
+public enum class MbsBulkControl {
     /** No bulk affordance (the default). */
     None,
 
@@ -128,7 +125,7 @@ enum class MbsBulkControl {
 }
 
 /** Labels for [MbsBulkControl.AllAndClear]. Passed in so the control itself stays locale-free. */
-data class MbsBulkLabels(
+public data class MbsBulkLabels(
     /** Select every entry; disabled once they all are. */
     val selectAll: String,
     /** Deselect every entry; disabled once none are. */
@@ -146,7 +143,7 @@ internal fun mbsMayToggle(mask: List<Boolean>, i: Int, minSelected: Int): Boolea
     minSelected <= 0 || !mask[i] || mask.count { it } > minSelected
 
 /** Constrains how many content panels may be visible simultaneously. */
-enum class MbsGroupingConstraint {
+public enum class MbsGroupingConstraint {
     /** All panels can be visible at once. */
     NoConstraint,
     /** Exactly one panel is always visible; deselecting index i re-selects index 0. */
@@ -160,7 +157,7 @@ enum class MbsGroupingConstraint {
  * (`selectedIndex` + `onSelectedIndexChange`). Ignored in the other modes, where more than one
  * panel can be showing and there is no single "from → to" to animate.
  */
-enum class MbsPanelTransition {
+public enum class MbsPanelTransition {
     /** The new panel replaces the old one on the next frame (the default). */
     None,
 
@@ -284,7 +281,7 @@ enum class MbsPanelTransition {
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
-fun MultiButtonSelect(
+public fun MultiButtonSelect(
     buttonSelections: List<Pair<ButtonData, ToggleState>>,
     contentMaker: @Composable (Int) -> Unit = {},
     buttonBarSide: ViewSide = ViewSide.Top,
@@ -934,7 +931,7 @@ private fun EqualWidthToggleColumn(
  * Shared metrics for [MultiButtonSelect]. Tweak here to resize every multi-select at once — same
  * single-source-of-truth idea as [CompactButtonDefaults].
  */
-object MultiButtonSelectDefaults {
+public object MultiButtonSelectDefaults {
     // ── Text-toggle rows in a chart's control strip ──────────────────────────
     /**
      * Height of a text-width ([ToggleButtonWidth.Fit]) toggle in a control row that sits on a chart
@@ -944,19 +941,19 @@ object MultiButtonSelectDefaults {
      * Shared so that two such rows stacked on the same card, and read together, cannot drift into
      * two chip sizes.
      */
-    val LensToggleHeight: Dp = 26.dp
+    public val LensToggleHeight: Dp = 26.dp
 
     /** Gap between toggles inside one chart control row. See [LensToggleHeight]. */
-    val LensToggleSlotSpacing: Dp = 6.dp
+    public val LensToggleSlotSpacing: Dp = 6.dp
 
     // ── Compact (desktop / web toolbar) ──────────────────────────────────────
     /** Snug horizontal inset for a text-only chip — still clears the rounded edge. */
-    val CompactHorizontalPadding: Dp = 8.dp
-    val CompactVerticalPadding: Dp = 2.dp
+    internal val CompactHorizontalPadding: Dp = 8.dp
+    internal val CompactVerticalPadding: Dp = 2.dp
     /**
      * Toggle height for desktop/web toolbar and form rows — a view-mode switch, a two-option choice
      * in a form. Paired with [LocalMinimumInteractiveComponentSize] = 0 so Material's ~40.dp minimum
      * does not win.
      */
-    val CompactHeight: Dp = 28.dp
+    public val CompactHeight: Dp = 28.dp
 }

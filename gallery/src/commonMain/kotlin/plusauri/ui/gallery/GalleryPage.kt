@@ -24,7 +24,7 @@ class GalleryPage(
 
 /**
  * Every page, in the order the page list shows them. A new kit control joins an existing family's
- * page, or gets a page here. A few building blocks and host hooks have no page yet.
+ * page, or gets a page here. The process-wide hooks a host wires are on "Host hooks".
  */
 val galleryPages: List<GalleryPage> = listOf(
     // ── Inputs ────────────────────────────────────────────────────────────────
@@ -51,6 +51,8 @@ val galleryPages: List<GalleryPage> = listOf(
     GalleryPage("CollapsibleSection", "Layout", CollapsibleSectionBlurb) { CollapsibleSectionPage() },
     GalleryPage("Seams and grabbers", "Layout", SeamsBlurb) { SeamsPage() },
     GalleryPage("FadingScrollColumn", "Layout", ScrollingBlurb) { ScrollingPage() },
+    // ── Host ──────────────────────────────────────────────────────────────────
+    GalleryPage("Host hooks", "Host", HostHooksBlurb) { HostHooksPage() },
 )
 
 /**

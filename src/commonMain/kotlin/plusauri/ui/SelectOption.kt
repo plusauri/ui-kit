@@ -10,15 +10,15 @@ package plusauri.ui
  *   [showKeyAndLabelOnTrigger] when the closed control should read like the open cell
  *   (e.g. a country: `🇩🇪 Germany`).
  */
-sealed class SelectOption {
-    data class Label(val label: String) : SelectOption()
-    data class KeyLabel(
+public sealed class SelectOption {
+    public data class Label(val label: String) : SelectOption()
+    public data class KeyLabel(
         val key: String,
         val label: String,
         val showKeyAndLabelOnTrigger: Boolean = false,
     ) : SelectOption()
 
-    val mainButtonLabel: String
+    public val mainButtonLabel: String
         get() = when (this) {
             is Label -> label
             is KeyLabel -> if (showKeyAndLabelOnTrigger) "$key $label" else key

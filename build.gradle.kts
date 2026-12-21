@@ -35,6 +35,8 @@ android {
  * `UiKitBoundaryTest` holds both rules.
  */
 kotlin {
+    // Every declaration says `public` or `internal`, so the published API is a choice and not a default.
+    explicitApi()
     jvm()
     androidTarget {
         // Published so a host with an Android target can resolve the kit. It is not tested on a

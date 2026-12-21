@@ -37,7 +37,7 @@ import androidx.compose.ui.Modifier
  * @param modifier       Applied to the underlying text field.
  */
 @Composable
-fun PercentInput(
+public fun PercentInput(
     value: Double?,
     onValueChange: (Double?) -> Unit,
     allowNegative: Boolean = false,

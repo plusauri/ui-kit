@@ -1,7 +1,9 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 // The ambient values a hover card reads from whatever opened it. They live here so the card and
@@ -12,7 +14,7 @@ import androidx.compose.ui.unit.dp
  * provides it** inside such a region; a hover card opened from inside it reads this so its body
  * renders at the app's scale, not the region's. Null everywhere else.
  */
-val LocalUnscaledDensity = staticCompositionLocalOf<Density?> { null }
+public val LocalUnscaledDensity: ProvidableCompositionLocal<Density?> = staticCompositionLocalOf<Density?> { null }
 
 /**
  * Optional hook for an enclosing hover/dismiss-on-exit popup (a [HoverDetailPopup] card, say) to
@@ -22,7 +24,7 @@ val LocalUnscaledDensity = staticCompositionLocalOf<Density?> { null }
  * popup) takes the pointer, destroying the menu before a selection is made. Defaults to `null`
  * (no host to notify), so it is a no-op everywhere else.
  */
-val LocalPopupDismissSuppressor = staticCompositionLocalOf<((Boolean) -> Unit)?> { null }
+public val LocalPopupDismissSuppressor: ProvidableCompositionLocal<((Boolean) -> Unit)?> = staticCompositionLocalOf<((Boolean) -> Unit)?> { null }
 
 /**
  * Horizontal space an enclosing container reserves in its top-right corner for controls it overlays
@@ -35,4 +37,4 @@ val LocalPopupDismissSuppressor = staticCompositionLocalOf<((Boolean) -> Unit)?>
  * a title-row copy button on the card is left-shifted by the parent's overlay width even though
  * nothing is overlaid on the popup.
  */
-val LocalTopEndOverlayInset = staticCompositionLocalOf { 0.dp }
+public val LocalTopEndOverlayInset: ProvidableCompositionLocal<Dp> = staticCompositionLocalOf { 0.dp }

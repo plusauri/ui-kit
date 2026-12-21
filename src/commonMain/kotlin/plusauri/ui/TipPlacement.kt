@@ -1,6 +1,5 @@
 package plusauri.ui
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -55,7 +54,7 @@ import kotlin.math.roundToInt
  * opaque over a table. So those stay options on the host ([HoverDetailOptions], [HoverTooltip]'s
  * parameters), not variants here.
  */
-sealed interface TipPlacement {
+public sealed interface TipPlacement {
     /**
      * Canvas readout: rides the pointer, offset beside it ([FollowsPointerDxPx] / [FollowsPointerDyPx])
      * so it never sits under the cursor and never steals Move. The only placement that re-computes
@@ -70,7 +69,7 @@ sealed interface TipPlacement {
      * would send every short card down over the lower part of the plot. Horizontal: right of the
      * pointer, left when that would overrun the edge.
      */
-    data object FollowsPointer : TipPlacement
+    public data object FollowsPointer : TipPlacement
 
     /**
      * Opens with its top-left a hair up-left of the pointer ([TipPointerInsetPx]) so the card is
@@ -79,7 +78,7 @@ sealed interface TipPlacement {
      * anchor lands on the card ([HoverDetailPopup]'s `onClick` mirrors the anchor's click to make
      * that survivable).
      */
-    data object UnderPointer : TipPlacement
+    public data object UnderPointer : TipPlacement
 
     /**
      * Hangs beside the anchor on [side], never under the pointer, and flips to the other side when
@@ -87,7 +86,7 @@ sealed interface TipPlacement {
      * and [TipAlignX.AtPointer] for a wide one (a table row) — a centered card on a full-width row
      * lands nowhere near the hand.
      */
-    data class BesideAnchor(
+    public data class BesideAnchor(
         val side: TipSide = TipSide.Above,
         val alignX: TipAlignX = TipAlignX.Center,
     ) : TipPlacement
@@ -111,14 +110,14 @@ sealed interface TipPlacement {
      * clamping it up drags it over the bars the pointer is on, which is the one thing parking
      * there exists to prevent. x is always clamped.
      */
-    class Parked(
-        val cornerAt: () -> IntOffset,
-        val cardCorner: TipCorner,
-        val clampY: Boolean = true,
-        val key: Any,
+    public class Parked(
+        internal val cornerAt: () -> IntOffset,
+        internal val cardCorner: TipCorner,
+        public val clampY: Boolean = true,
+        public val key: Any,
     ) : TipPlacement {
         /** A fixed corner — a test, or a corner derived from the anchor inside the provider. */
-        constructor(corner: IntOffset, cardCorner: TipCorner, clampY: Boolean = true) :
+        public constructor(corner: IntOffset, cardCorner: TipCorner, clampY: Boolean = true) :
             this({ corner }, cardCorner, clampY, key = corner)
 
         override fun equals(other: Any?): Boolean =
@@ -137,7 +136,7 @@ sealed interface TipPlacement {
  * The default for a table's row cards ([TableRowCardOptions]): a card just right of the hovered cell
  * stays out of the way of the rows below and is still one short move to reach.
  */
-enum class TipSide {
+public enum class TipSide {
     Above,
     Below,
     End,
@@ -151,7 +150,7 @@ enum class TipSide {
 }
 
 /** Horizontal alignment of a [TipPlacement.BesideAnchor] card against its anchor. */
-enum class TipAlignX {
+public enum class TipAlignX {
     /** Centered on the anchor. */
     Center,
     /** Left edge a hair left of the pointer's x, like [TipPlacement.UnderPointer] — for wide anchors. */
@@ -163,13 +162,13 @@ enum class TipAlignX {
 }
 
 /** Which corner of a [TipPlacement.Parked] card sits on its `corner`. */
-enum class TipCorner { TopStart, TopEnd, BottomStart, BottomEnd }
+public enum class TipCorner { TopStart, TopEnd, BottomStart, BottomEnd }
 
 /**
  * The clear space between a [TipPlacement.BesideAnchor] card and its anchor. One token, so every
  * card sits the same distance from what raised it.
  */
-val TipGap: Dp = 6.dp
+public val TipGap: Dp = 6.dp
 
 /**
  * How far up-left of the pointer an [TipPlacement.UnderPointer] card's corner sits. Window px, not
@@ -197,27 +196,12 @@ internal const val FollowsPointerDyPx = 8
  * In the dark theme the card stays on its dark surface and is only nudged toward this — a light
  * card would leave the theme's light ink unreadable.
  */
-val TipFrozenFill: Color = Color(0xFFF0F4F1)
+public val TipFrozenFill: Color = Color(0xFFF0F4F1)
 
 /** The frozen fill for a card whose resting fill is [base] — [TipFrozenFill] on a light surface. */
 @Composable
-fun tipFrozenFill(base: Color): Color =
+public fun tipFrozenFill(base: Color): Color =
     if (base.luminance() >= 0.5f) TipFrozenFill else lerp(base, TipFrozenFill, 0.12f)
-
-/**
- * The **band** wash: a faint tint of the theme primary laid *over* whatever is there, for a strip
- * (a chart's time axis, say) and its card while that strip's tip is up. It cues "this hover is
- * about the strip", distinct from [TipFrozenFill], which says a card has settled.
- */
-const val TipBandTintAlpha = 0.10f
-
-/** [TipBandTintAlpha] of the theme primary, to lay over a strip or card. */
-@Composable
-fun tipBandTint(): Color = MaterialTheme.colorScheme.primary.copy(alpha = TipBandTintAlpha)
-
-/** A card fill washed toward the band tint — for a Compose card whose surface is opaque. */
-@Composable
-fun tipBandFill(base: Color): Color = lerp(base, MaterialTheme.colorScheme.primary, TipBandTintAlpha)
 
 /**
  * Where a card's top-left goes. Pure: every host's `PopupPositionProvider` and any canvas-drawn
@@ -233,7 +217,7 @@ fun tipBandFill(base: Color): Color = lerp(base, MaterialTheme.colorScheme.prima
  * @param edgePadPx    inset from [bounds]' edges the card is kept clear of — the canvas passes a few
  *                     px so a drawn card never kisses the paper edge; popups pass 0.
  */
-fun tipCardOffset(
+public fun tipCardOffset(
     placement: TipPlacement,
     anchorBounds: IntRect,
     pointer: Offset,
@@ -306,7 +290,7 @@ fun tipCardOffset(
  * it ([HoverDetailPopup] uses it to judge a flight toward the card).
  */
 @Composable
-fun rememberTipPositionProvider(
+public fun rememberTipPositionProvider(
     pointer: State<Offset>,
     vararg keys: Any?,
     onPlaced: ((IntRect) -> Unit)? = null,
@@ -344,7 +328,7 @@ fun rememberTipPositionProvider(
  * then raises its own card, as a reader scanning down expects). Judged on a whole displacement,
  * never one sample, so the hand's wobble on the way cannot drop the card.
  */
-fun isClosingOn(from: Offset, to: Offset, card: Rect): Boolean {
+public fun isClosingOn(from: Offset, to: Offset, card: Rect): Boolean {
     if (to.x in card.left..card.right && to.y in card.top..card.bottom) return true
     val nearest = Offset(from.x.coerceIn(card.left, card.right), from.y.coerceIn(card.top, card.bottom))
     val aim = nearest - from
@@ -364,4 +348,4 @@ fun isClosingOn(from: Offset, to: Offset, card: Rect): Boolean {
 private const val ClosingConeCos = 0.35f
 
 /** Displacement (px) a latched card waits for before judging the pointer's direction — hand jitter. */
-const val ClosingJudgeMinPx = 4f
+public const val ClosingJudgeMinPx: Float = 4f

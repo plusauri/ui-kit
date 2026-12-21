@@ -23,27 +23,29 @@ import androidx.compose.ui.input.key.utf16CodePoint
  *
  * This is process-wide state: every window in the process shares one beacon.
  */
-object FocusBeacon {
+public object FocusBeacon {
     /**
      * The key that asks. The kit owns it so the ring works without a host shortcut table. A host
      * that lists its shortcuts should read the key from here, or test that its list agrees.
      */
-    const val WHERE_AM_I: Char = '?'
+    public const val WHERE_AM_I: Char = '?'
 
     /** Bumped by a `?` that reached a focused control. */
-    var pings by mutableIntStateOf(0)
+    public var pings: Int by mutableIntStateOf(0)
         private set
 
     /** Bumped by a `?` that found nothing focused. */
-    var unanswered by mutableIntStateOf(0)
+    public var unanswered: Int by mutableIntStateOf(0)
         private set
 
-    fun ping() { pings++ }
+    /** The host calls this on [WHERE_AM_I] when a control holds focus; that control's ring pulses. */
+    public fun ping() { pings++ }
 
-    fun nothingFocused() { unanswered++ }
+    /** The host calls this on [WHERE_AM_I] when nothing holds focus, then shows how to get it back. */
+    public fun nothingFocused() { unanswered++ }
 }
 
 /** A plain `?` key-down: no Ctrl, Alt or Cmd (Shift is how `?` is typed). */
-fun KeyEvent.isWhereAmI(): Boolean =
+public fun KeyEvent.isWhereAmI(): Boolean =
     type == KeyEventType.KeyDown && !isCtrlPressed && !isAltPressed && !isMetaPressed &&
         utf16CodePoint == FocusBeacon.WHERE_AM_I.code

@@ -54,24 +54,24 @@ private val SoftOffRed = Color(0xFFE05A5A)
  * Sized for desktop/web density: roughly half the footprint of Material 3's [androidx.compose.material3.Switch]
  * (~52×32) while still reading as a physical slide switch.
  */
-object SlideToggleDefaults {
+public object SlideToggleDefaults {
     /** Outer track width. */
-    val Width: Dp = 36.dp
+    internal val Width: Dp = 36.dp
 
     /** Outer track height — short enough to sit inline with bodyMedium form rows. */
-    val Height: Dp = 18.dp
+    internal val Height: Dp = 18.dp
 
     /** Inset of the rectangular grip (thumb) from the track edge on every side. */
-    val ThumbInset: Dp = 2.dp
+    internal val ThumbInset: Dp = 2.dp
 
     /** Grip width as a fraction of track width (the rest is the exposed state-color rail). */
-    const val ThumbWidthFraction: Float = 0.42f
+    internal const val ThumbWidthFraction: Float = 0.42f
 
     /** Track / grip corner radius — small enough to stay rectangular, not pill-shaped. */
-    val CornerRadius: Dp = 3.dp
+    internal val CornerRadius: Dp = 3.dp
 
     /** Thumb slide + track recolor duration. */
-    const val AnimationMs: Int = 160
+    internal const val AnimationMs: Int = 160
 
     /**
      * Default red/green hardware-switch palette: off rail is a soft [RailRed], on rail a soft
@@ -79,7 +79,7 @@ object SlideToggleDefaults {
      * Rails are slightly lightened so they sit with [PlusauriTheme]'s warm surfaces without shouting.
      */
     @Composable
-    fun colors(
+    public fun colors(
         checkedTrackColor: Color = SoftOnGreen,
         uncheckedTrackColor: Color = SoftOffRed,
         checkedThumbColor: Color = Color.White,
@@ -110,7 +110,7 @@ object SlideToggleDefaults {
      * plain on/off. Unchecked track is a muted surface; checked track is the theme `primary`.
      */
     @Composable
-    fun primaryColors(): SlideToggleColors {
+    public fun primaryColors(): SlideToggleColors {
         val scheme = MaterialTheme.colorScheme
         return colors(
             checkedTrackColor = scheme.primary,
@@ -130,7 +130,7 @@ object SlideToggleDefaults {
 
 /** Color roles for [SlideToggle]. Prefer [SlideToggleDefaults.colors] / [SlideToggleDefaults.primaryColors]. */
 @Immutable
-data class SlideToggleColors(
+public data class SlideToggleColors(
     val checkedTrackColor: Color,
     val uncheckedTrackColor: Color,
     val checkedThumbColor: Color,
@@ -193,7 +193,7 @@ data class SlideToggleColors(
  * @param colors          Track / thumb / grip colors; default is red/green hardware-switch LEDs.
  */
 @Composable
-fun SlideToggle(
+public fun SlideToggle(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
@@ -325,7 +325,7 @@ fun SlideToggle(
  *                 read as bad and good rather than as off and on.
  */
 @Composable
-fun LabeledSlideToggle(
+public fun LabeledSlideToggle(
     label: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,

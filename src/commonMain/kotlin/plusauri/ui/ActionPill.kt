@@ -1,10 +1,7 @@
 package plusauri.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -21,8 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -76,7 +71,7 @@ import androidx.compose.ui.unit.dp
  * `Color` parameter at a call site. (The `hue` parameter on [ActionPill] is the one narrow
  * exception it documents.)
  */
-enum class ActionKind(internal val glyph: String) {
+public enum class ActionKind(internal val glyph: String) {
     Add("+"),
     Clear("×"),
     Remove("−"),
@@ -106,17 +101,17 @@ enum class ActionKind(internal val glyph: String) {
 }
 
 /** How much vertical room an [ActionPill] takes — see its `density` parameter. */
-enum class ActionPillDensity { Standard, Thin }
+public enum class ActionPillDensity { Standard, Thin }
 
-object ActionPillDefaults {
+internal object ActionPillDefaults {
     /**
      * Pinned height of a [ActionPillDensity.Thin] pill: a `labelSmall` line and nothing else. Two
      * of these plus [ThinStackGap] are what a stacked All / Clear pair costs a toggle row.
      */
-    val ThinHeight: Dp = 16.dp
+    internal val ThinHeight: Dp = 16.dp
 
     /** Gap between two stacked thin pills. */
-    val ThinStackGap: Dp = 2.dp
+    internal val ThinStackGap: Dp = 2.dp
 }
 
 /**
@@ -155,7 +150,7 @@ object ActionPillDefaults {
  *                 not grow — the All / Clear pair on a toggle row.
  */
 @Composable
-fun ActionPill(
+public fun ActionPill(
     label: String?,
     kind: ActionKind,
     onClick: () -> Unit,

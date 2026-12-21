@@ -12,7 +12,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -58,6 +58,8 @@ class PanelSeamDividerTest {
                 moveBy(Offset(40f * toward, 0f))
                 release()
             }
+            // The v2 harness queues coroutines (StandardTestDispatcher); the drag's deltas land once it idles.
+            waitForIdle()
             assertTrue(grown > 0f, "$side grew by $grown")
         }
     }

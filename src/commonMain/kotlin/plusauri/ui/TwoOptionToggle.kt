@@ -21,7 +21,7 @@ import androidx.compose.ui.Modifier
  *                  only on a change, so a caller may seed or clear state in it without guarding.
  */
 @Composable
-fun TwoOptionToggle(
+public fun TwoOptionToggle(
     first: String,
     second: String,
     secondSelected: Boolean,

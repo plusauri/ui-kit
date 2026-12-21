@@ -8,11 +8,11 @@ package plusauri.ui
  * The kit owns these letters so a field works without a host shortcut table. A host that lists its
  * shortcuts should read the keys from here, or test that its list agrees.
  */
-object NumberEditKeys {
-    const val THOUSANDS: Char = 'k'
-    const val MILLIONS: Char = 'm'
-    const val BILLIONS: Char = 'b'
-    const val NEGATE: Char = '-'
+public object NumberEditKeys {
+    public const val THOUSANDS: Char = 'k'
+    public const val MILLIONS: Char = 'm'
+    public const val BILLIONS: Char = 'b'
+    public const val NEGATE: Char = '-'
 }
 
 /**
@@ -28,7 +28,7 @@ object NumberEditKeys {
  * | `b`  | × 1,000,000,000 |
  * | `B`  | ÷ 1,000,000,000 |
  */
-fun scaleCharAt(newText: String, oldText: String): Double? {
+internal fun scaleCharAt(newText: String, oldText: String): Double? {
     if (newText.length != oldText.length + 1) return null
     // Find the first position where the texts diverge — that's the inserted char.
     val insertPos = (0 until newText.length).first { i ->

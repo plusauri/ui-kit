@@ -63,7 +63,7 @@ import androidx.compose.material3.Icon
 
 /** Whether a [CollapseGrabberDivider] runs across the width (a rule below a row) or the height
  *  (a rule beside a column/rail). Decides the divider, the pill's long axis, and the caret glyph. */
-enum class CollapseOrientation { Horizontal, Vertical }
+public enum class CollapseOrientation { Horizontal, Vertical }
 
 /** The grabber pill's length **along** the divider: 120 dp, generous enough to find. */
 private val GrabberLong = 120.dp
@@ -77,12 +77,12 @@ private val GrabberLong = 120.dp
  * rather than discovering it. Asking the parent for `IntrinsicSize.Min` instead can fail at
  * runtime when a pane's content does not support intrinsic measurement.
  */
-object CollapseGrabberDefaults {
+public object CollapseGrabberDefaults {
     /**
      * Width of a vertical grabber, height of a horizontal one, when it has no [SeamLook]. A grabber
      * drawn with a look (the seam dividers) is a notch thicker, 16 dp, to hold its caret.
      */
-    val Thickness: Dp get() = GrabberShort
+    public val Thickness: Dp get() = GrabberShort
 }
 
 /**
@@ -107,8 +107,8 @@ private val GrabberShort = 14.dp
  *    region while it's shown ("push aside / hide"), away from it once hidden ("reveal"), the sideways
  *    analog of the same gesture.
  *
- * @param collapsedLabel a11y click label announced while the region is shown (the click will hide it).
- * @param expandedLabel  a11y click label announced while the region is hidden (the click will show it).
+ * @param collapseLabel a11y label for the click that collapses: announced while the region is shown.
+ * @param expandLabel   a11y label for the click that expands: announced while the region is hidden.
  * @param accentColor    optional state color for the pill's fill and border, and for the horizontal
  *                       caret (the vertical caret stays `onSurface`; see [CollapseCaret]). Null keeps
  *                       the neutral chrome, which is what every grabber that is only a grabber wants.
@@ -127,12 +127,12 @@ private val GrabberShort = 14.dp
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CollapseGrabberDivider(
+public fun CollapseGrabberDivider(
     orientation: CollapseOrientation,
     collapsed: Boolean,
     onToggle: () -> Unit,
-    collapsedLabel: String,
-    expandedLabel: String,
+    collapseLabel: String,
+    expandLabel: String,
     accentColor: Color? = null,
     onDrag: ((Float) -> Unit)? = null,
     onDragStopped: () -> Unit = {},
@@ -146,7 +146,7 @@ fun CollapseGrabberDivider(
     pillTakesFocus: Boolean = true,
 ) {
     val horizontal = orientation == CollapseOrientation.Horizontal
-    val actionLabel = if (collapsed) expandedLabel else collapsedLabel
+    val actionLabel = if (collapsed) expandLabel else collapseLabel
     // The container spans the divider's long axis; the pill swaps its long/short axes to match.
     val containerModifier = (if (horizontal) Modifier.fillMaxWidth() else Modifier.fillMaxHeight())
         .then(
@@ -291,7 +291,7 @@ private fun CollapseCaret(pointsTrailing: Boolean, color: Color? = null) {
  * [CollapseGrabberDivider]: null unless the hidden region holds something the reader must not miss.
  */
 @Composable
-fun CollapsibleDetailDivider(
+public fun CollapsibleDetailDivider(
     collapsed: Boolean,
     onToggle: () -> Unit,
     /** Announced while the region is shown — the click will hide it. */
@@ -306,9 +306,9 @@ fun CollapsibleDetailDivider(
         collapsed = !collapsed,
         onToggle = onToggle,
         // Labels swap with the invert: when [collapsed] is true the region is hidden, the divider
-        // receives false, and [collapsedLabel] is announced — that click will *show* the region.
-        collapsedLabel = showLabel,
-        expandedLabel = hideLabel,
+        // receives false, and [collapseLabel] is announced — that click will *show* the region.
+        collapseLabel = showLabel,
+        expandLabel = hideLabel,
         accentColor = accentColor,
     )
 }
@@ -317,13 +317,13 @@ fun CollapsibleDetailDivider(
  * A [RegionSeamDivider]'s restore button: [onReset] puts the region back to full height, and
  * [label] is its hover tip and a11y name. One value, so a reset cannot arrive without its words.
  */
-class SeamReset(val label: String, val onReset: () -> Unit)
+public class SeamReset(public val label: String, public val onReset: () -> Unit)
 
 /** How much of a region under a [RegionSeamDivider] is showing — the seam's three looks. */
-enum class RegionShown { Open, Partial, Closed }
+public enum class RegionShown { Open, Partial, Closed }
 
 /** A seam's colors, and whether its rule is dashed; see [seamLook]. */
-class SeamLook(val fill: Color, val border: Color, val caret: Color, val rule: Color, val dashed: Boolean)
+public class SeamLook(public val fill: Color, public val border: Color, public val caret: Color, public val rule: Color, public val dashed: Boolean)
 
 /**
  * A *seam* is a divider rule with a grabber pill on it, between a region and what follows it
@@ -338,7 +338,7 @@ class SeamLook(val fill: Color, val border: Color, val caret: Color, val rule: C
  *   color [CollapseGrabberDivider]'s `accentColor` is for: a closed row is a choice, not a problem.
  */
 @Composable
-fun seamLook(shown: RegionShown): SeamLook {
+internal fun seamLook(shown: RegionShown): SeamLook {
     val scheme = MaterialTheme.colorScheme
     val dark = scheme.surface.luminance() < 0.5f
     return when (shown) {
@@ -371,7 +371,7 @@ fun seamLook(shown: RegionShown): SeamLook {
  * points up at the region while shown and down while closed; [regionBelow] flips that.
  */
 @Composable
-fun RegionSeamDivider(
+public fun RegionSeamDivider(
     shown: RegionShown,
     onToggle: () -> Unit,
     /** Hover tip and a11y label while the region shows — the click will close it. */
@@ -421,8 +421,8 @@ fun RegionSeamDivider(
             // it point down at the region while shown. Labels and tip follow the real state below.
             collapsed = closed != regionBelow,
             onToggle = onToggle,
-            collapsedLabel = if (regionBelow) showLabel else hideLabel,
-            expandedLabel = if (regionBelow) hideLabel else showLabel,
+            collapseLabel = if (regionBelow) showLabel else hideLabel,
+            expandLabel = if (regionBelow) hideLabel else showLabel,
             onDrag = onDrag,
             onDragStopped = onDragStopped,
             look = look,
@@ -468,7 +468,7 @@ fun RegionSeamDivider(
  * Drag to move it; or focus the pill (Tab) and ↑ / ↓ move it by [nudge].
  */
 @Composable
-fun SplitSeam(
+public fun SplitSeam(
     onDrag: (deltaPx: Float) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
@@ -552,7 +552,7 @@ private fun SeamRule(color: Color, dashed: Boolean, modifier: Modifier, vertical
 
 /** The one reset-to-full-height button, for any resizable region; [onClick] does the reset. */
 @Composable
-fun ResetToFullButton(name: String, onClick: () -> Unit) {
+public fun ResetToFullButton(name: String, onClick: () -> Unit) {
     TipIconButton(tip = name, onClick = onClick, size = 20.dp) {
         Icon(
             imageVector = Icons.Filled.Refresh,
@@ -564,7 +564,7 @@ fun ResetToFullButton(name: String, onClick: () -> Unit) {
 }
 
 /** Which edge of the window a side panel sits on, for [PanelSeamDivider]. */
-enum class PanelSide { Leading, Trailing }
+public enum class PanelSide { Leading, Trailing }
 
 /**
  * The vertical seam between a side panel and the content beside it: click the pill to fold or open the
@@ -584,7 +584,7 @@ enum class PanelSide { Leading, Trailing }
  *                  for that: a fold alone is a choice, not a problem.
  */
 @Composable
-fun PanelSeamDivider(
+public fun PanelSeamDivider(
     side: PanelSide,
     collapsed: Boolean,
     onToggle: () -> Unit,
@@ -603,8 +603,8 @@ fun PanelSeamDivider(
         // The caret points leading while `collapsed` is false; a trailing panel flips it to point at itself.
         collapsed = collapsed != trailing,
         onToggle = onToggle,
-        collapsedLabel = if (trailing) showLabel else hideLabel,
-        expandedLabel = if (trailing) hideLabel else showLabel,
+        collapseLabel = if (trailing) showLabel else hideLabel,
+        expandLabel = if (trailing) hideLabel else showLabel,
         accentColor = accentColor,
         // The warning must not be repainted as an ordinary open or folded state.
         look = if (accentColor == null) seamLook(if (collapsed) RegionShown.Closed else RegionShown.Open) else null,

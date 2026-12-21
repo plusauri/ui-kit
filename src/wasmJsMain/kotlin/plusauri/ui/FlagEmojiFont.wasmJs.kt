@@ -7,6 +7,6 @@ import androidx.compose.runtime.Composable
  * emoji font with flag ligatures itself and registers it as a fallback font family.
  */
 @Composable
-actual fun ProvideFlagEmojiFont(content: @Composable () -> Unit) {
+internal actual fun ProvideFlagEmojiFont(content: @Composable () -> Unit) {
     content()
 }

@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,9 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -46,25 +45,6 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.delay
 import androidx.compose.material3.MaterialTheme
-
-/**
- * Thickness of the issues locator underbar ([issuesLocatorUnderbar]). Heavier than a hover-zone
- * hairline so it reads as a warning, not a hover hint.
- */
-val IssuesLocatorUnderbarThickness: Dp = 2.dp
-
-/**
- * Draws a 2 dp [color] underbar along the bottom edge: marks an item (a list row, a card, a toolbar
- * button) whose content has problems the reader should look at.
- */
-fun Modifier.issuesLocatorUnderbar(color: Color): Modifier = drawBehind {
-    val stroke = IssuesLocatorUnderbarThickness.toPx()
-    drawRect(
-        color = color,
-        topLeft = Offset(0f, size.height - stroke),
-        size = Size(size.width, stroke),
-    )
-}
 
 /**
  * Delay before a sustained hover over an anchor opens its detail popup (hover-intent). Zero: a
@@ -95,10 +75,10 @@ private const val HOVER_INTENT_MS = 0L
  * parks the card over a corner of the right table and vice versa, so the card is always away from
  * the hand, paints in one place instead of chasing the row, and a reader learns where to look once.
  */
-val BelowAnchorAtPointer: TipPlacement = TipPlacement.BesideAnchor(TipSide.Below, TipAlignX.AtPointer)
+internal val BelowAnchorAtPointer: TipPlacement = TipPlacement.BesideAnchor(TipSide.Below, TipAlignX.AtPointer)
 
 /** Off the anchor's trailing edge at the pointer's y (table row cards). */
-val EndOfAnchor: TipPlacement = TipPlacement.BesideAnchor(TipSide.End)
+internal val EndOfAnchor: TipPlacement = TipPlacement.BesideAnchor(TipSide.End)
 
 /** Room kept between a resized card and the window's right and bottom edges. */
 private val ResizeWindowMargin = 8.dp
@@ -107,7 +87,7 @@ private val ResizeWindowMargin = 8.dp
 private const val SurfaceTintStrength = 0.08f
 
 /** Off the anchor's leading edge at the pointer's y — a value chip in a table's last column. */
-val StartOfAnchor: TipPlacement = TipPlacement.BesideAnchor(TipSide.Start)
+internal val StartOfAnchor: TipPlacement = TipPlacement.BesideAnchor(TipSide.Start)
 
 /**
  * A Compose card that behaves like a card drawn on a chart canvas: rides beside the pointer
@@ -121,7 +101,7 @@ val StartOfAnchor: TipPlacement = TipPlacement.BesideAnchor(TipSide.Start)
  * scatter plot. The hold needs a [HoverFlightState]: the host provides one through
  * [LocalHoverFlight].
  */
-val FollowsPointerCardOptions: HoverDetailOptions = HoverDetailOptions(
+public val FollowsPointerCardOptions: HoverDetailOptions = HoverDetailOptions(
     placement = TipPlacement.FollowsPointer,
     flightGraceMs = 800,
     latchDelayMs = ChartTipCopyLatchMs,
@@ -134,7 +114,7 @@ val FollowsPointerCardOptions: HoverDetailOptions = HoverDetailOptions(
  * it. The hold needs a [HoverFlightState]: the table, or a host holding several tables, provides
  * one through [LocalHoverFlight].
  */
-val TableRowCardOptions: HoverDetailOptions = HoverDetailOptions(
+public val TableRowCardOptions: HoverDetailOptions = HoverDetailOptions(
     placement = EndOfAnchor,
     flightGraceMs = 800,
     latchDelayMs = ChartTipCopyLatchMs,
@@ -147,7 +127,7 @@ val TableRowCardOptions: HoverDetailOptions = HoverDetailOptions(
  * whose chip column is not last still uses this, so the card opens in the same place on every
  * table.
  */
-val InfoChipCardOptions: HoverDetailOptions = TableRowCardOptions.copy(placement = StartOfAnchor)
+public val InfoChipCardOptions: HoverDetailOptions = TableRowCardOptions.copy(placement = StartOfAnchor)
 
 
 /**
@@ -171,7 +151,7 @@ val InfoChipCardOptions: HoverDetailOptions = TableRowCardOptions.copy(placement
  * @param lightContent Compose the card's contents under the light color scheme regardless of the
  *                     app theme; required with [frosted], whose surface is white by construction.
  */
-data class HoverDetailOptions(
+public data class HoverDetailOptions(
     val placement: TipPlacement = TipPlacement.UnderPointer,
     val maxWidth: Dp = 480.dp,
     val intentDelayMs: Long = HOVER_INTENT_MS,
@@ -244,16 +224,16 @@ data class HoverDetailOptions(
  * The host provides one through [LocalHoverFlight] (a table, or a host holding several tables).
  * Unprovided, there is no flight, and a card closes as soon as its anchor is left.
  */
-class HoverFlightState {
+public class HoverFlightState {
     /**
      * Whose card the pointer is heading for, or null when nothing is in flight. A parked card's
      * key is its placement (every row parking in the same corner shares one card slot); any other
      * card's key is its own popup, so only the card actually in flight is held.
      */
-    var toward: Any? by mutableStateOf(null)
+    public var toward: Any? by mutableStateOf(null)
 
     /** Where the card in flight is (window px), so a crossed anchor can judge the pointer's intent. */
-    var towardRect: IntRect? by mutableStateOf(null)
+    internal var towardRect: IntRect? by mutableStateOf(null)
 
     /**
      * Whether the pointer is still reaching for the card in flight, judged by [isClosingOn] over
@@ -262,11 +242,11 @@ class HoverFlightState {
      * Every anchor the pointer crosses reports to [observe]; the rows it crosses hold their fire
      * while this stays true.
      */
-    var headingOk by mutableStateOf(true)
+    public var headingOk: Boolean by mutableStateOf(true)
     private var judgedFrom: Offset? = null
 
     /** A card claims the flight — on latch, and again when the pointer leaves its anchor. */
-    fun declare(key: Any, card: IntRect, at: Offset) {
+    public fun declare(key: Any, card: IntRect, at: Offset) {
         toward = key
         towardRect = card
         judgedFrom = at
@@ -274,7 +254,7 @@ class HoverFlightState {
     }
 
     /** The pointer is at [at] (window px). Judged once it has moved [ClosingJudgeMinPx] since the last judgement. */
-    fun observe(at: Offset) {
+    public fun observe(at: Offset) {
         val card = towardRect ?: return
         val from = judgedFrom ?: run { judgedFrom = at; return }
         if ((at - from).getDistance() < ClosingJudgeMinPx) return
@@ -282,7 +262,7 @@ class HoverFlightState {
         judgedFrom = at
     }
 
-    fun clear() {
+    public fun clear() {
         toward = null
         towardRect = null
         judgedFrom = null
@@ -290,7 +270,8 @@ class HoverFlightState {
     }
 }
 
-val LocalHoverFlight = compositionLocalOf<HoverFlightState?> { null }
+/** The host's [HoverFlightState]; null, the default, means no flight: a card closes when its anchor is left. */
+public val LocalHoverFlight: ProvidableCompositionLocal<HoverFlightState?> = compositionLocalOf<HoverFlightState?> { null }
 
 /**
  * **Esc drops a latched card** (see [TipPlacement] for "latched"): once a card has tinted and the
@@ -307,16 +288,18 @@ val LocalHoverFlight = compositionLocalOf<HoverFlightState?> { null }
  * other meaning (closing an editor, a dialog) when no card is up. Without that call, Esc does not
  * close a card.
  */
-object LatchedTipEscape {
+public object LatchedTipEscape {
     private var owner: Any? = null
     private var dismiss: (() -> Unit)? = null
 
-    fun hold(owner: Any, dismiss: () -> Unit) {
+    /** Takes the slot for [owner]: Esc now calls [dismiss]. A card calls this when it latches. */
+    public fun hold(owner: Any, dismiss: () -> Unit) {
         this.owner = owner
         this.dismiss = dismiss
     }
 
-    fun release(owner: Any) {
+    /** Frees the slot, if [owner] still holds it. A card calls this when it unlatches or closes. */
+    public fun release(owner: Any) {
         if (this.owner === owner) {
             this.owner = null
             dismiss = null
@@ -324,7 +307,7 @@ object LatchedTipEscape {
     }
 
     /** Close the latched card, if one is up. True when one was — the caller consumes the key. */
-    fun escape(): Boolean {
+    public fun escape(): Boolean {
         val close = dismiss ?: return false
         owner = null
         dismiss = null
@@ -339,7 +322,7 @@ object LatchedTipEscape {
  * horizontal and toward the card's center x; otherwise any move that closes on the card's center
  * counts. False when the pointer is not moving. Pure, for the test.
  */
-fun isHeadingToward(exit: Offset, velocity: Offset, card: IntRect, horizontalOnly: Boolean = true): Boolean {
+public fun isHeadingToward(exit: Offset, velocity: Offset, card: IntRect, horizontalOnly: Boolean = true): Boolean {
     if (velocity == Offset.Zero) return false
     val cardCenterX = (card.left + card.right) / 2f
     if (horizontalOnly) {
@@ -380,7 +363,7 @@ private const val HOVER_CLOSE_MS = 400L
  * it is a dead end rather than a distraction, and a one-word "what does this button do" is not what
  * interrupts a presentation; the dense explanatory cards are, which is why only those are gated.
  */
-val LocalHoverDetailsDefault = compositionLocalOf { true }
+public val LocalHoverDetailsDefault: ProvidableCompositionLocal<Boolean> = compositionLocalOf { true }
 
 /**
  * Whether the Alt/Option modifier is currently held. **The host provides it**, from a window-level
@@ -390,7 +373,7 @@ val LocalHoverDetailsDefault = compositionLocalOf { true }
  * reads as a steady flag, not an event stream (unlike a character key such as Space, which would flood
  * repeat events). Read together with [LocalHoverDetailsDefault] via [hoverDetailsEnabled].
  */
-val LocalAltPressed = compositionLocalOf { false }
+public val LocalAltPressed: ProvidableCompositionLocal<Boolean> = compositionLocalOf { false }
 
 /**
  * Live whether rich hover details should show right now: [LocalHoverDetailsDefault] XOR
@@ -399,7 +382,7 @@ val LocalAltPressed = compositionLocalOf { false }
  * default covers every dense hover surface that would otherwise interrupt a presentation.
  */
 @Composable
-fun hoverDetailsEnabled(): Boolean =
+public fun hoverDetailsEnabled(): Boolean =
     LocalHoverDetailsDefault.current != LocalAltPressed.current
 
 /**
@@ -443,7 +426,7 @@ fun hoverDetailsEnabled(): Boolean =
  * @param content  The anchor.
  */
 @Composable
-fun HoverDetailPopup(
+public fun HoverDetailPopup(
     detail: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,

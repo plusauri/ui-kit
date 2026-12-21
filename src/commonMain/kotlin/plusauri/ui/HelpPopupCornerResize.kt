@@ -24,7 +24,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-val HelpCornerResizeSize = 28.dp
+/** The [HelpPopupCornerResize] grip's size. A host reserves this much margin so content clears the grip. */
+public val HelpCornerResizeSize: Dp = 28.dp
 
 /**
  * Bottom-right corner grip for resizing a panel by dragging. Shared by [ResizableDialog] and by
@@ -37,7 +38,7 @@ val HelpCornerResizeSize = 28.dp
  * the first composition's lambdas frozen into it.
  */
 @Composable
-fun HelpPopupCornerResize(
+public fun HelpPopupCornerResize(
     onDragPx: (dx: Float, dy: Float) -> Unit,
     modifier: Modifier = Modifier,
     gripSize: Dp = HelpCornerResizeSize,

@@ -113,7 +113,7 @@ import kotlin.math.round
  * @param modifier       Applied to the underlying `BasicTextField`.
  */
 @Composable
-fun NumericInput(
+public fun NumericInput(
     value: Double?,
     onValueChange: (Double?) -> Unit,
     allowDecimal: Boolean = true,
@@ -456,7 +456,7 @@ fun NumericInput(
  * @param modifier      Applied to the underlying `BasicTextField`.
  */
 @Composable
-fun IntegerInput(
+public fun IntegerInput(
     value: Int?,
     onValueChange: (Int?) -> Unit,
     allowNegative: Boolean = true,
@@ -667,7 +667,7 @@ internal fun toggleZeroSign(oldText: String, caret: Int): Pair<String, Int> {
  * where the integer part is representable as a [Long] are formatted as plain
  * decimal strings to avoid that.
  */
-fun Double.toNumericDisplay(
+public fun Double.toNumericDisplay(
     allowDecimal: Boolean,
     decimalPlaces: Int? = null,
     maxTotalDigits: Int? = null,

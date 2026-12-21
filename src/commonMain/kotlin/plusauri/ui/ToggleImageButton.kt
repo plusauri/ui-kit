@@ -42,10 +42,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /** Whether a toggle button is selected or deselected. */
-enum class ToggleState {
+public enum class ToggleState {
     Selected, Deselected;
 
-    fun toggle(): ToggleState = if (this == Selected) Deselected else Selected
+    public fun toggle(): ToggleState = if (this == Selected) Deselected else Selected
 }
 
 /**
@@ -56,19 +56,19 @@ enum class ToggleState {
  * - [ContentPair] renders different composables for [ToggleState.Selected] and
  *   [ToggleState.Deselected] — useful for paired on/off icons.
  */
-sealed class ButtonImage {
-    data class Unicode(val text: String) : ButtonImage()
+public sealed class ButtonImage {
+    public data class Unicode(val text: String) : ButtonImage()
     /**
      * @param name What the art pictures — its `contentDescription`. When the button has no tip of
      *   its own, [MultiButtonSelect] shows this on hover ([ButtonData.hoverName]), so an icon-only
      *   button says what it is. Null for art that carries its own words.
      */
-    class Content(val name: String?, val composable: @Composable () -> Unit) : ButtonImage() {
-        constructor(composable: @Composable () -> Unit) : this(null, composable)
+    public class Content(public val name: String?, public val composable: @Composable () -> Unit) : ButtonImage() {
+        public constructor(composable: @Composable () -> Unit) : this(null, composable)
     }
-    class ContentPair(
-        val selected: @Composable () -> Unit,
-        val deselected: @Composable () -> Unit,
+    public class ContentPair(
+        public val selected: @Composable () -> Unit,
+        public val deselected: @Composable () -> Unit,
     ) : ButtonImage()
 }
 
@@ -83,7 +83,7 @@ sealed class ButtonImage {
  * for word-length labels like "Show totals" without a parallel chip control. [ButtonImage]'s
  * `Unicode` and `Content` can carry text in either mode; [Fit] gives it room.
  */
-enum class ToggleButtonWidth {
+public enum class ToggleButtonWidth {
     Square,
     Fit,
 }
@@ -107,7 +107,7 @@ enum class ToggleButtonWidth {
  * the row carries marks or it does not. Only meaningful with [ToggleButtonWidth.Fit]; a square
  * icon toggle has no room beside its glyph.
  */
-enum class SelectionMark {
+public enum class SelectionMark {
     /** No slot; the pill and underbar carry selection (the default). */
     None,
 
@@ -142,7 +142,7 @@ private const val DeselectedAccentSurfaceAlpha = 0.22f
  * that entry's own color. The caller gives the width.
  */
 @Composable
-fun ToggleUnderbar(color: Color, modifier: Modifier = Modifier) {
+public fun ToggleUnderbar(color: Color, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .height(4.dp)
@@ -163,7 +163,7 @@ private const val DisabledContentAlpha: Float = 0.38f
  * @param buttonImage Image or unicode content to display.
  * @param label       Optional label shown below the button; hidden when blank.
  */
-data class ButtonData(
+public data class ButtonData(
     val buttonImage: ButtonImage,
     val label: String = "",
     /**
@@ -230,7 +230,7 @@ data class ButtonData(
  * @param modifier      Applied to the outermost [Column].
  */
 @Composable
-fun ToggleImageButton(
+public fun ToggleImageButton(
     buttonData: ButtonData,
     state: ToggleState = ToggleState.Deselected,
     onStateChange: (ToggleState) -> Unit,

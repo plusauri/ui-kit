@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.IconButton
@@ -19,14 +20,14 @@ import androidx.compose.ui.unit.dp
  * Hit cell for a header toolbar's plate buttons (copy · zoom · mail · help · …). A few dp larger
  * than [ToolbarPlateIconSize] so the plates' rims are not tight against the button's edge.
  */
-val ToolbarIconButtonSize = 28.dp
+public val ToolbarIconButtonSize: Dp = 28.dp
 
 /**
  * Glyph size for plate icons in chart and table header toolbars (zoom · filter · merge · mail ·
  * copy · compact help), so the cluster shares one optical weight. Large enough for the pictograms
  * to read at header density while leaving room for the plate's rim inside [ToolbarIconButtonSize].
  */
-val ToolbarPlateIconSize = 23.dp
+public val ToolbarPlateIconSize: Dp = 23.dp
 
 /**
  * Clip and ripple shape for header toolbar **plate** buttons.
@@ -35,7 +36,7 @@ val ToolbarPlateIconSize = 23.dp
  * makes the rim look thin/beveled. Match the badge’s rounded-rect (~22% of plate) so the full rim
  * stays visible. Use via [ToolbarPlateIconButton] (or pass as `shape=` on [IconButton]).
  */
-val ToolbarPlateButtonShape: Shape = RoundedCornerShape(percent = 22)
+public val ToolbarPlateButtonShape: Shape = RoundedCornerShape(percent = 22)
 
 /**
  * [IconButton] sized for a header toolbar's plate cluster that does **not** circle-clip plate art.
@@ -43,7 +44,7 @@ val ToolbarPlateButtonShape: Shape = RoundedCornerShape(percent = 22)
  * its own, so wrap it in [HoverTooltip] to give the icon a visible name.
  */
 @Composable
-fun ToolbarPlateIconButton(
+public fun ToolbarPlateIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,

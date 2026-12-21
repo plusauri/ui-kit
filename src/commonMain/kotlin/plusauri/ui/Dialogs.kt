@@ -57,15 +57,15 @@ import androidx.compose.ui.window.DialogProperties
 // DialogDismissButton, and a small action on the thing beside it an ActionPill.
 
 /** Defaults for [CompactButton]. Tweak here to resize every compact button at once. */
-object CompactButtonDefaults {
+public object CompactButtonDefaults {
     /** Pill height, matched to an M3 `FilterChip` (32.dp) so the button sits inline with chips. */
-    val Height: Dp = 32.dp
+    public val Height: Dp = 32.dp
 
     /** Icon size that fits the compact height with breathing room. */
-    val IconSize: Dp = 18.dp
+    public val IconSize: Dp = 18.dp
 
     /** Snug horizontal content padding (the height is fixed by [Height]). */
-    val ContentPadding: PaddingValues = PaddingValues(horizontal = 14.dp)
+    internal val ContentPadding: PaddingValues = PaddingValues(horizontal = 14.dp)
 }
 
 /**
@@ -76,7 +76,7 @@ object CompactButtonDefaults {
  * @param contentColor content (icon + text) color when enabled; the disabled state derives from the theme.
  */
 @Composable
-fun CompactButton(
+public fun CompactButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -116,7 +116,7 @@ fun CompactButton(
  * something the reader cannot get back; the word still carries the meaning, the tint is the second signal.
  */
 @Composable
-fun DialogConfirmButton(
+public fun DialogConfirmButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -135,7 +135,7 @@ fun DialogConfirmButton(
 
 /** The back-out beside a [DialogConfirmButton] (Cancel, Close, Back, Not now): the same pill, in a quieter tone. */
 @Composable
-fun DialogDismissButton(
+public fun DialogDismissButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -152,7 +152,7 @@ fun DialogDismissButton(
 
 /** A dialog footer: its buttons at the end, dismiss-weight ones first and the answer last. */
 @Composable
-fun DialogFooter(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+public fun DialogFooter(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Row(
         modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
@@ -162,7 +162,7 @@ fun DialogFooter(modifier: Modifier = Modifier, content: @Composable RowScope.()
 }
 
 /** Gap between a header's rule and the content under it. */
-val HeaderContentGap: Dp = 8.dp
+internal val HeaderContentGap: Dp = 8.dp
 
 /** Gap between the header's ink and its rule. */
 private val HeaderRuleGap: Dp = 6.dp
@@ -173,7 +173,7 @@ private val HeaderRuleGap: Dp = 6.dp
  * gives way; pass an [OverflowTooltipText] so a hover hands it back.
  */
 @Composable
-fun NamedHeader(
+internal fun NamedHeader(
     modifier: Modifier = Modifier,
     contentGap: Dp = HeaderContentGap,
     verticalAlignment: Alignment.Vertical = Alignment.Bottom,
@@ -200,14 +200,14 @@ fun NamedHeader(
  * "Close (Esc)").
  */
 @Composable
-fun DialogCloseButton(onClick: () -> Unit, label: String, modifier: Modifier = Modifier) {
+public fun DialogCloseButton(onClick: () -> Unit, label: String, modifier: Modifier = Modifier) {
     TipIconButton(tip = label, onClick = onClick, buttonModifier = modifier, placeBelow = true) {
         Icon(imageVector = Icons.Filled.Close, contentDescription = label, modifier = Modifier.size(18.dp))
     }
 }
 
 /** The margin between a [ResizableDialog]'s edge and its content, for a body that bleeds a scrollbar into it. */
-val ResizableDialogContentPadding: Dp = 24.dp
+public val ResizableDialogContentPadding: Dp = 24.dp
 
 private val ResizableDialogMinWidth = 320.dp
 private val ResizableDialogMaxWidth = 1100.dp
@@ -227,7 +227,7 @@ private val ResizableDialogMaxHeight = 1000.dp
  *   question; the first drag of the grip fixes a height from there. A size resets on each open.
  */
 @Composable
-fun ResizableDialog(
+public fun ResizableDialog(
     title: String,
     onDismiss: () -> Unit,
     closeLabel: String,

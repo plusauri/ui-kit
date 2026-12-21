@@ -17,6 +17,8 @@ CI runs the first line on every push and pull request. Those two commands need n
 
 - **The kit depends on Compose and nothing else.** A control takes its strings as parameters, or reads a kit word (`KitWords.kt`) that the host provides. It never names a host product. `UiKitBoundaryTest` enforces the imports and dependencies, and CI checks that comments do not lean on any one host's screens.
 - **A new control appears in the gallery.** It joins its family's page in `gallery/src/commonMain/kotlin/plusauri/ui/gallery/GalleryPage.kt`, or gets a page of its own. `GalleryPagesComposeTest` composes the first view of every page in light and dark mode.
+- **Public is a choice.** The build runs in Kotlin's explicit API mode, so every declaration says `public` or `internal`. A helper only the kit uses is `internal`; a public declaration has KDoc that says what a host does with it.
+- **A change a caller can see goes in `CHANGELOG.md`**, under the next version, with anything that breaks a caller marked as breaking.
 - **A control's tests move with it**, in `src/jvmTest`.
 - **American English** in code, comments and docs.
 

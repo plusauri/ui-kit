@@ -33,7 +33,7 @@ private const val FocusPulseMillis = 650
  * Put it ahead of the node's click or focusable in the modifier chain, so it observes that focus.
  */
 @Composable
-fun Modifier.keyboardFocusRing(
+public fun Modifier.keyboardFocusRing(
     shape: Shape = RoundedCornerShape(6.dp),
     inset: Dp = 0.dp,
 ): Modifier {
@@ -48,7 +48,7 @@ fun Modifier.keyboardFocusRing(
  * around it.
  */
 @Composable
-fun Modifier.focusRingFor(
+internal fun Modifier.focusRingFor(
     focused: Boolean,
     shape: Shape = RoundedCornerShape(6.dp),
     inset: Dp = 0.dp,
@@ -91,7 +91,7 @@ fun Modifier.focusRingFor(
  * same way as [keyboardFocusRing].
  */
 @Composable
-fun Modifier.keyboardFocusTint(
+public fun Modifier.keyboardFocusTint(
     shape: Shape = RoundedCornerShape(6.dp),
     inset: Dp = 1.dp,
     /** Resting wash alpha. A divider on the page surface needs little; a tinted bar needs more. */

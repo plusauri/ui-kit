@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
  * ([ActionKind.Go]), because it offers more and costs nothing. Hover deepens the tint.
  */
 @Composable
-fun InfoChip(
+public fun InfoChip(
     text: AnnotatedString,
     modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.labelMedium,
@@ -92,7 +92,7 @@ fun InfoChip(
  *   setting does, tucked behind the label that names it instead of standing in the layout. Brand
  *   gold, so it never reads as "this item has a card".
  */
-enum class InfoChipKind {
+public enum class InfoChipKind {
     Detail,
     Description;
 
@@ -116,7 +116,7 @@ private val DescriptionCardOptions: HoverDetailOptions =
  * does not reaches for the pill.
  */
 @Composable
-fun DescriptionInfoChip(
+public fun DescriptionInfoChip(
     label: String,
     description: String,
     modifier: Modifier = Modifier,
@@ -136,7 +136,7 @@ fun DescriptionInfoChip(
  * or italic. Same pill, same card; the card's copy button copies the plain text.
  */
 @Composable
-fun DescriptionInfoChip(
+public fun DescriptionInfoChip(
     label: String,
     description: AnnotatedString,
     modifier: Modifier = Modifier,

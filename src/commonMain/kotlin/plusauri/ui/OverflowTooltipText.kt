@@ -73,7 +73,7 @@ private val OverflowTooltipMaxWidth: Dp = 280.dp
  *                  but still shouldn't grow without bound.
  */
 @Composable
-fun OverflowTooltipText(
+public fun OverflowTooltipText(
     text: String,
     modifier: Modifier = Modifier,
     style: TextStyle = LocalTextStyle.current,
@@ -97,7 +97,7 @@ fun OverflowTooltipText(
  * read on the surface (an accent primary) is not guaranteed to read on the tooltip card's.
  */
 @Composable
-fun OverflowTooltipText(
+public fun OverflowTooltipText(
     text: AnnotatedString,
     modifier: Modifier = Modifier,
     style: TextStyle = LocalTextStyle.current,

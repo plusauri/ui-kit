@@ -17,27 +17,27 @@ import androidx.compose.ui.input.key.type
  * The kit owns these so a control walks without a host shortcut table. A host that lists its
  * shortcuts should read the keys from here, or test that its list agrees.
  */
-object ListKeys {
-    const val LIST_DOWN: Char = 'N'
-    const val LIST_UP: Char = 'P'
-    const val TOGGLE_ALL: Char = '!'
+public object ListKeys {
+    public const val LIST_DOWN: Char = 'N'
+    public const val LIST_UP: Char = 'P'
+    public const val TOGGLE_ALL: Char = '!'
 
     /** The Compose key [LIST_DOWN] is. */
-    val ListDownKey: Key = Key.N
+    public val ListDownKey: Key = Key.N
 
     /** The Compose key [LIST_UP] is. */
-    val ListUpKey: Key = Key.P
+    public val ListUpKey: Key = Key.P
 }
 
 /**
  * A key-down with no modifier held — the guard a focused control's own keys share, so "no Ctrl,
  * Alt, Cmd or Shift" is written once rather than at every handler.
  */
-fun KeyEvent.isPlainKeyDown(): Boolean =
+public fun KeyEvent.isPlainKeyDown(): Boolean =
     type == KeyEventType.KeyDown && !isCtrlPressed && !isAltPressed && !isMetaPressed && !isShiftPressed
 
 /** Enter, from either the main block or the keypad. */
-val KeyEvent.isEnterKey: Boolean get() = key == Key.Enter || key == Key.NumPadEnter
+public val KeyEvent.isEnterKey: Boolean get() = key == Key.Enter || key == Key.NumPadEnter
 
 /**
  * This key as a list of choices reads it: plain Ctrl-N ([ListKeys.LIST_DOWN]) is Down and plain
@@ -48,7 +48,7 @@ val KeyEvent.isEnterKey: Boolean get() = key == Key.Enter || key == Key.NumPadEn
  * A focused list consumes them, so they never reach the window. A host should therefore not bind
  * Ctrl-N or Ctrl-P to a window-level shortcut, so that each can be ↓ / ↑ wherever the arrows walk.
  */
-val KeyEvent.listKey: Key get() = when {
+public val KeyEvent.listKey: Key get() = when {
     !isCtrlPressed || isAltPressed || isMetaPressed || isShiftPressed -> key
     key == ListKeys.ListDownKey -> Key.DirectionDown
     key == ListKeys.ListUpKey -> Key.DirectionUp
@@ -61,7 +61,7 @@ val KeyEvent.listKey: Key get() = when {
  * Shift-↓, so a range or a caret move is never read as a step. For a surface whose ↑ / ↓ walk
  * items rather than move a caret, where the arrows are a reach on a laptop.
  */
-val KeyEvent.listStep: Key? get() {
+public val KeyEvent.listStep: Key? get() {
     if (type != KeyEventType.KeyDown) return null
     val chord = isCtrlPressed && (key == ListKeys.ListDownKey || key == ListKeys.ListUpKey)
     if (!chord && !isPlainKeyDown()) return null
@@ -73,7 +73,7 @@ val KeyEvent.listStep: Key? get() {
  * between controls matches on this, so Ctrl-N / Ctrl-P walk wherever the arrows do, because the
  * arrows are a reach on a laptop keyboard.
  */
-val KeyEvent.walkKey: Key get() = listStep ?: key
+public val KeyEvent.walkKey: Key get() = listStep ?: key
 
 /** Ctrl, Alt or Cmd is held — but not as Ctrl-N / Ctrl-P, which a walk reads as ↓ / ↑ ([walkKey]). */
-val KeyEvent.hasChord: Boolean get() = listStep == null && (isCtrlPressed || isAltPressed || isMetaPressed)
+public val KeyEvent.hasChord: Boolean get() = listStep == null && (isCtrlPressed || isAltPressed || isMetaPressed)

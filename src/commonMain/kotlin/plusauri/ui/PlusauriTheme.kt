@@ -9,29 +9,32 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 
 /** Brand gold — not the Material `primary` (that's blue); used for accents such as a pinned marker. */
-val PlusauriGold = Color(0xFFC89B2C)
-val PlusauriGoldLight = Color(0xFFE0B94D)
+public val PlusauriGold: Color = Color(0xFFC89B2C)
+/** A lighter [PlusauriGold] for a gold mark on a dark surface (a seam caret, say). */
+public val PlusauriGoldLight: Color = Color(0xFFE0B94D)
 /**
  * One step *down* the gold ramp from [PlusauriGold]. Brand gold is only ~2.5:1 on the near-white
  * paper surface; this darkens it enough for a fine mark (a thin glyph, a hairline) to clear the
  * 3:1 contrast floor in light theme while still reading as gold.
  */
-val PlusauriGoldDeep = Color(0xFFB08823)
-val PlusauriGoldContainer = Color(0xFFF4DFAD)
+public val PlusauriGoldDeep: Color = Color(0xFFB08823)
+public val PlusauriGoldContainer: Color = Color(0xFFF4DFAD)
 /** Dark-theme companion to [PlusauriGoldContainer] — advanced/caution chrome fill. */
-val PlusauriGoldContainerDark = Color(0xFF4E3910)
+public val PlusauriGoldContainerDark: Color = Color(0xFF4E3910)
 /**
  * Ink for text sitting **on** [PlusauriBlueLight] in the dark theme — a near-black that keeps the
  * pale blue readable where white would glare.
  */
-val PlusauriOnBlueLight = Color(0xFF1A202C)
+public val PlusauriOnBlueLight: Color = Color(0xFF1A202C)
 
 /** Deep graphite — Material `secondary` in light scheme; useful as a solid "hole" under gold marks. */
-val PlusauriGraphite = Color(0xFF34271E)
+public val PlusauriGraphite: Color = Color(0xFF34271E)
 private val PlusauriGraphiteContainer = Color(0xFFE9DED2)
-val PlusauriBlue = Color(0xFF4489E2)
+/** Brand blue: the light scheme's `tertiary`, a softer neighbor of its vivid `primary`. */
+public val PlusauriBlue: Color = Color(0xFF4489E2)
 private val PlusauriBlueVivid = Color(0xFF4261F5)
-val PlusauriBlueLight = Color(0xFF78A5EB)
+/** Light brand blue: the dark scheme's `primary`. */
+public val PlusauriBlueLight: Color = Color(0xFF78A5EB)
 private val PlusauriBlueContainer = Color(0xFFE1E7EF)
 private val PlusauriBlueContainerDark = Color(0xFF123454)
 private val PlusauriPaper = Color(0xFFFCFBFA)
@@ -68,11 +71,11 @@ private val PlusauriCollapsibleBarDark = Color(0xFF2A4568)
 private val PlusauriOnCollapsibleBarDark = Color(0xFFD6E4F5)
 
 /** Fill color for collapsible section header bars; theme-aware via [ColorScheme.background]. */
-fun collapsibleHeaderBarColor(scheme: ColorScheme): Color =
+public fun collapsibleHeaderBarColor(scheme: ColorScheme): Color =
     if (scheme.background.luminance() < 0.5f) PlusauriCollapsibleBarDark else PlusauriCollapsibleBar
 
 /** Label / icon color on [collapsibleHeaderBarColor]. */
-fun collapsibleHeaderOnBarColor(scheme: ColorScheme): Color =
+internal fun collapsibleHeaderOnBarColor(scheme: ColorScheme): Color =
     if (scheme.background.luminance() < 0.5f) PlusauriOnCollapsibleBarDark else PlusauriOnCollapsibleBar
 
 /**
@@ -93,32 +96,12 @@ private val PlusauriOnNestedCollapsibleBarDark = Color(0xFFFFE6CC)
  * [CollapsibleSection] reads it through [collapsibleChromeColors]; do not hardcode nest peach
  * elsewhere.
  */
-fun nestedCollapsibleHeaderBarColor(scheme: ColorScheme): Color =
+public fun nestedCollapsibleHeaderBarColor(scheme: ColorScheme): Color =
     if (scheme.background.luminance() < 0.5f) PlusauriNestedCollapsibleBarDark else PlusauriNestedCollapsibleBar
 
 /** Label / icon color on [nestedCollapsibleHeaderBarColor] — pair with the nest bar fill. */
-fun nestedCollapsibleHeaderOnBarColor(scheme: ColorScheme): Color =
+internal fun nestedCollapsibleHeaderOnBarColor(scheme: ColorScheme): Color =
     if (scheme.background.luminance() < 0.5f) PlusauriOnNestedCollapsibleBarDark else PlusauriOnNestedCollapsibleBar
-
-/*
- * A "where to find it" card: a small note that tells the reader where something is set or shown.
- * Pale butter yellow rather than [PlusauriCream]: cream sits within a hair of the paper page tokens
- * (see the phase chrome below), and this card has to be noticed by a reader who did not know to
- * look for it. A soft-gold border holds its edge; the dark pair is the same idea at low luminance,
- * bordered by the dimmed underbar gold.
- */
-private val PlusauriWhereCard = Color(0xFFFFF4CF)
-private val PlusauriWhereCardBorder = Color(0xFFEBD08F)
-private val PlusauriWhereCardDark = Color(0xFF2B2414)
-private val PlusauriWhereCardBorderDark = PlusauriGoldSoftDark
-
-/** Fill for a "where to find it" card. */
-fun whereCardColor(scheme: ColorScheme): Color =
-    if (scheme.background.luminance() < 0.5f) PlusauriWhereCardDark else PlusauriWhereCard
-
-/** Border for [whereCardColor]. */
-fun whereCardBorderColor(scheme: ColorScheme): Color =
-    if (scheme.background.luminance() < 0.5f) PlusauriWhereCardBorderDark else PlusauriWhereCardBorder
 
 /*
  * Phase chrome ([CollapsibleHeaderChrome.Phase]) — the accordion bar over one step of a sequence,
@@ -141,57 +124,32 @@ private val PlusauriOnPhaseBarDark = Color(0xFFDCE6F2)
 private val PlusauriPhaseBarIconDark = Color(0xFFA9BBD3)
 
 /**
- * Lemon chiffon for a "worked example" arrival strip (light): a one-line banner at the top of a
- * page the reader arrived at from an example.
- *
- * Warm and very pale — a note, not a warning. It has to catch the eye for one read and then be
- * dismissed, so it sits brighter than [collapsibleHeaderBarColor] chrome but well short of the
- * tertiary/error tints a theme reserves for "something needs your attention". Lemon rather than the
- * nest peach so it does not read as a section header that lost its section, and chiffon-soft rather
- * than a saturated yellow so it never reads as a caution band.
- */
-private val PlusauriWorkedExampleStrip = Color(0xFFFFFACD)
-/** Dark ink on [PlusauriWorkedExampleStrip] — graphite family, same as the other warm bars. */
-private val PlusauriOnWorkedExampleStrip = Color(0xFF3D3418)
-/** Dark-theme counterpart: deep olive-amber, warm enough to stay the same idea at low luminance. */
-private val PlusauriWorkedExampleStripDark = Color(0xFF474020)
-private val PlusauriOnWorkedExampleStripDark = Color(0xFFFAF3CE)
-
-/** Fill for the worked-example arrival strip; theme-aware via [ColorScheme.background]. */
-fun workedExampleStripColor(scheme: ColorScheme): Color =
-    if (scheme.background.luminance() < 0.5f) PlusauriWorkedExampleStripDark else PlusauriWorkedExampleStrip
-
-/** Label color on [workedExampleStripColor]. */
-fun workedExampleStripOnColor(scheme: ColorScheme): Color =
-    if (scheme.background.luminance() < 0.5f) PlusauriOnWorkedExampleStripDark else PlusauriOnWorkedExampleStrip
-
-/**
  * Toggle-button chrome (`ToggleImageButton`, so every `MultiButtonSelect` row): the **unselected**
  * slot is warm — cream pill, soft-gold underbar — so the row reads as brand rather than as gray
  * Material, and the **selected** slot keeps the cool blue `primaryContainer` / `primary` pair.
  * Warm-vs-cool is the second channel beside the underbar strength, so selection stays legible even
  * for a reader who cannot separate the hues.
  */
-fun toggleDeselectedSurfaceColor(scheme: ColorScheme): Color =
+internal fun toggleDeselectedSurfaceColor(scheme: ColorScheme): Color =
     if (scheme.background.luminance() < 0.5f) PlusauriCreamDark else PlusauriCream
 
 /** Underbar under an unselected toggle; pairs with [toggleDeselectedSurfaceColor]. */
-fun toggleDeselectedIndicatorColor(scheme: ColorScheme): Color =
+internal fun toggleDeselectedIndicatorColor(scheme: ColorScheme): Color =
     if (scheme.background.luminance() < 0.5f) PlusauriGoldSoftDark else PlusauriGoldSoft
 
 /** Pill under a selected toggle — `primaryContainer` in light, a deeper navy in dark. */
-fun toggleSelectedSurfaceColor(scheme: ColorScheme): Color =
+internal fun toggleSelectedSurfaceColor(scheme: ColorScheme): Color =
     if (scheme.background.luminance() < 0.5f) PlusauriToggleSelectedDark else scheme.primaryContainer
 
 /** Underbar under a selected toggle — theme `primary` (vivid blue light, light blue dark). */
-fun toggleSelectedIndicatorColor(scheme: ColorScheme): Color = scheme.primary
+internal fun toggleSelectedIndicatorColor(scheme: ColorScheme): Color = scheme.primary
 
 /**
  * Ink inside a toggle pill. Light theme uses one espresso for both states so the pill fill and
  * the underbar carry selection, not the text; dark theme lifts the selected slot to white over
  * the navy pill and keeps the unselected slot on parchment.
  */
-fun toggleContentColor(scheme: ColorScheme, selected: Boolean): Color = when {
+internal fun toggleContentColor(scheme: ColorScheme, selected: Boolean): Color = when {
     scheme.background.luminance() >= 0.5f -> PlusauriEspresso
     selected -> Color.White
     else -> PlusauriOnCreamDark
@@ -207,7 +165,7 @@ fun toggleContentColor(scheme: ColorScheme, selected: Boolean): Color = when {
  * @param icon    Tint for the chevron. Defaults to [content]; the phase chrome softens it so the
  *                mark sits behind the title rather than competing with it.
  */
-data class CollapsibleChromeColors(
+public data class CollapsibleChromeColors(
     val bar: Color,
     val content: Color,
     val border: Color = Color.Unspecified,
@@ -218,7 +176,7 @@ data class CollapsibleChromeColors(
  * Resolve the colors for [CollapsibleHeaderChrome] from the shared theme tokens.
  * Prefer this over choosing colors ad hoc so nest peach, soft-sky and phase blue-gray stay one-edit.
  */
-fun collapsibleChromeColors(
+public fun collapsibleChromeColors(
     scheme: ColorScheme,
     chrome: CollapsibleHeaderChrome,
 ): CollapsibleChromeColors {
@@ -247,9 +205,10 @@ fun collapsibleChromeColors(
  * width. Prefer this shared constant over one-off horizontal padding so nesting feel stays
  * consistent across panels.
  */
-const val NestedCollapsibleHorizontalInsetFraction = 0.03f * 0.35f
+public const val NestedCollapsibleHorizontalInsetFraction: Float = 0.03f * 0.35f
 
-val PlusauriLightColorScheme: ColorScheme = lightColorScheme(
+/** The kit's light Material color scheme; [PlusauriTheme] uses it when `isDarkTheme` is false. */
+public val PlusauriLightColorScheme: ColorScheme = lightColorScheme(
     primary = PlusauriBlueVivid,
     onPrimary = Color.White,
     primaryContainer = PlusauriBlueContainer,
@@ -272,7 +231,8 @@ val PlusauriLightColorScheme: ColorScheme = lightColorScheme(
     outlineVariant = Color(0xFFD4C8BA),
 )
 
-val PlusauriDarkColorScheme: ColorScheme = darkColorScheme(
+/** The kit's dark Material color scheme; [PlusauriTheme] uses it when `isDarkTheme` is true. */
+public val PlusauriDarkColorScheme: ColorScheme = darkColorScheme(
     primary = PlusauriBlueLight,
     onPrimary = Color(0xFF0E2848),
     primaryContainer = PlusauriBlueContainerDark,
@@ -301,7 +261,7 @@ val PlusauriDarkColorScheme: ColorScheme = darkColorScheme(
  * same palette rather than Material's purple defaults.
  */
 @Composable
-fun PlusauriTheme(isDarkTheme: Boolean, content: @Composable () -> Unit) {
+public fun PlusauriTheme(isDarkTheme: Boolean, content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = if (isDarkTheme) PlusauriDarkColorScheme else PlusauriLightColorScheme,
     ) {

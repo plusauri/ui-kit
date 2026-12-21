@@ -7,16 +7,21 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.platform.Font
 
 /** Identity of the bundled flags face. Not a system family name. */
-const val FLAG_EMOJI_FONT_IDENTITY = "PlusauriFlags"
+public const val FLAG_EMOJI_FONT_IDENTITY: String = "PlusauriFlags"
 
 /**
  * True on Windows, where Segoe UI Emoji draws a regional-indicator pair as two letters.
  * macOS ligates the same pair with Apple Color Emoji and must not take this path.
  */
-fun bundledFlagEmojiFontNeeded(): Boolean =
+internal fun bundledFlagEmojiFontNeeded(): Boolean =
     System.getProperty("os.name").orEmpty().startsWith("Windows", ignoreCase = true)
 
-fun flagEmojiFontBytes(): ByteArray {
+/**
+ * The bundled flags subset's bytes, from the classpath. With [FLAG_EMOJI_FONT_IDENTITY] it builds the
+ * same face the kit provides, for a host that draws text outside [PlusauriTheme] or checks that the
+ * subset covers its own flags.
+ */
+public fun flagEmojiFontBytes(): ByteArray {
     val name = "font/NotoColorEmojiFlags.ttf"
     val stream = Thread.currentThread().contextClassLoader?.getResourceAsStream(name)
         ?: FlagEmojiClasspath::class.java.getResourceAsStream("/$name")
@@ -37,7 +42,7 @@ private object FlagEmojiClasspath
  * is null and text is unchanged, which is what keeps macOS on Apple Color Emoji.
  */
 @Composable
-actual fun ProvideFlagEmojiFont(content: @Composable () -> Unit) {
+internal actual fun ProvideFlagEmojiFont(content: @Composable () -> Unit) {
     if (!bundledFlagEmojiFontNeeded()) {
         content()
         return

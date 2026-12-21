@@ -23,18 +23,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import plusauri.ui.NumericInput
-import plusauri.ui.TypeAheadMatcher
-import plusauri.ui.fieldOption
-import plusauri.ui.fieldTag
-import plusauri.ui.listKey
-import plusauri.ui.typeAheadChar
-import plusauri.ui.typeAheadText
 
 /**
  * A dropdown select for a fixed list of options.
@@ -63,7 +55,7 @@ import plusauri.ui.typeAheadText
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun <T> EnumSelect(
+public fun <T> EnumSelect(
     options: List<T>,
     value: T,
     onValueChange: (T) -> Unit,

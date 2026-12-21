@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
  * One enum serves both plain fields and slider rows, so the same choice has one name everywhere.
  * [Stacked] is the value only a slider row uses.
  */
-enum class FieldLabelPlacement {
+public enum class FieldLabelPlacement {
     /** Caption to the left of the control on one row. Default for dense form cells. */
     Start,
 
@@ -70,7 +70,7 @@ enum class FieldLabelPlacement {
  * @param content    The field (prefer no internal floating label).
  */
 @Composable
-fun LabeledField(
+public fun LabeledField(
     label: String,
     modifier: Modifier = Modifier,
     placement: FieldLabelPlacement = FieldLabelPlacement.Start,
@@ -139,7 +139,7 @@ fun LabeledField(
  * of this: its label is inside the flow, which is one more reason to prefer a beside-the-control
  * label over a floating one. The gap *below* the label is [GroupBoxLabelClearance].
  */
-val FloatingLabelHeadroom: Dp = 8.dp
+internal val FloatingLabelHeadroom: Dp = 8.dp
 
 /**
  * Visible clearance between a group box's floating label and the first row of content under it.
@@ -152,7 +152,7 @@ val FloatingLabelHeadroom: Dp = 8.dp
  * content instead, *after* the `max()` has already spent the half-label, so this number is the gap
  * a reader actually sees, whatever the label's type size.
  */
-val GroupBoxLabelClearance: Dp = 8.dp
+public val GroupBoxLabelClearance: Dp = 8.dp
 
 /**
  * An outlined **group box** — a Material outlined-field frame with a label floating on its top
@@ -171,7 +171,7 @@ val GroupBoxLabelClearance: Dp = 8.dp
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LabeledGroupBox(
+public fun LabeledGroupBox(
     label: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -204,16 +204,18 @@ fun LabeledGroupBox(
 
 /** [LabeledGroupBox] with a plain text label. */
 @Composable
-fun LabeledGroupBox(
+public fun LabeledGroupBox(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     isError: Boolean = false,
     content: @Composable () -> Unit,
-) = LabeledGroupBox(
-    label = { Text(label) },
-    modifier = modifier,
-    enabled = enabled,
-    isError = isError,
-    content = content,
-)
+) {
+    LabeledGroupBox(
+        label = { Text(label) },
+        modifier = modifier,
+        enabled = enabled,
+        isError = isError,
+        content = content,
+    )
+}

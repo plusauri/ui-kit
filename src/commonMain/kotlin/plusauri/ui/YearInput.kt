@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -9,13 +10,13 @@ import plusauri.ui.IntegerInput
 
 /** Width of a [YearInput] sized for a four-digit year — the default, and what a caller that adds
  * a modifier of its own should chain onto rather than lose. */
-val YearInputWidth = 72.dp
+public val YearInputWidth: Dp = 72.dp
 
 /**
  * Width of an integer entry sized for two digits, such as an age or a count of years. Use it
  * rather than writing `48.dp` inline, so every two-digit field in a form is the same width.
  */
-val TwoDigitInputWidth = 48.dp
+public val TwoDigitInputWidth: Dp = 48.dp
 
 /**
  * A validated integer input for entering a year, constrained to [yearRange].
@@ -36,7 +37,7 @@ val TwoDigitInputWidth = 48.dp
  *                      sized for a 4-digit year; pass an explicit modifier to override.
  */
 @Composable
-fun YearInput(
+public fun YearInput(
     value: Int?,
     onValueChange: (Int?) -> Unit,
     yearRange: IntRange = 1900..2400,

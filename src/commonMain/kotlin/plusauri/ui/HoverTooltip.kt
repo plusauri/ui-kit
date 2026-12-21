@@ -51,7 +51,7 @@ import androidx.compose.ui.graphics.Shape
  *
  * Pass a multiple at a call site that needs more dwell (e.g. a long tip sitting over an animation).
  */
-const val HoverTooltipIntentMs = 200L
+public const val HoverTooltipIntentMs: Long = 200L
 
 /**
  * Grace after the pointer leaves both anchor and popup before closing.
@@ -68,14 +68,14 @@ private const val HoverTooltipCloseMs = 300L
  * desktop Popup-creation Exit cannot immediately close and re-open the card (slow flash loop).
  * Long enough to outlive the spurious Exit; short enough that a real leave still dismisses.
  */
-private const val PlaceBelowOpenStickyMs = 500L
+private const val BesideAnchorOpenStickyMs = 500L
 
 /**
  * Inner padding for one-line and short-prose hints (Family C, as defined on [TipPlacement]: the
  * [HoverTooltip] string overload, [OverflowTooltipText]). Rich cards (Family B) pad themselves.
  * 12/8, not 8/4: a sentence at 8/4 reads as text pressed against the card edge.
  */
-val HoverTooltipHintPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+public val HoverTooltipHintPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 
 /**
  * Wraps [content] so hovering it reveals [text] in a small tooltip above (flipping below when there's
@@ -107,7 +107,7 @@ val HoverTooltipHintPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
  *                 wash (0.88). Lower it at a call site that must show more of what sits under the card.
  */
 @Composable
-fun HoverTooltip(
+public fun HoverTooltip(
     text: String,
     modifier: Modifier = Modifier,
     maxWidth: Dp = 240.dp,
@@ -165,7 +165,7 @@ fun HoverTooltip(
  * @param frostedAlpha Fill alpha when [frosted] is true. Null keeps [ChartTipFill].
  */
 @Composable
-fun HoverTooltip(
+public fun HoverTooltip(
     modifier: Modifier = Modifier,
     maxWidth: Dp = 240.dp,
     placeBelow: Boolean = false,
@@ -216,7 +216,7 @@ fun HoverTooltip(
     val underPointer = resolvedPlacement is TipPlacement.UnderPointer
     // Beside-anchor interactive cards: the pointer is not in the card when it opens, so the desktop
     // Popup-creation Exit would read as a real leave and flash-loop the card without the sticky.
-    val placeBelowInteractive = interactive && !underPointer
+    val besideAnchorInteractive = interactive && !underPointer
 
     // Rich [interactive] cards join the global Alt / hover-details gate ([hoverDetailsEnabled]).
     // They are peers of [HoverDetailPopup]'s cards — dense explanatory content that erupting
@@ -258,10 +258,10 @@ fun HoverTooltip(
 
     // Beside-anchor interactive: after open, ignore unhover long enough for the desktop OS Exit
     // from Popup creation to pass without flash-closing.
-    LaunchedEffect(visible, placeBelowInteractive) {
-        if (visible && placeBelowInteractive) {
+    LaunchedEffect(visible, besideAnchorInteractive) {
+        if (visible && besideAnchorInteractive) {
             suppressClose = true
-            delay(PlaceBelowOpenStickyMs)
+            delay(BesideAnchorOpenStickyMs)
             suppressClose = false
         } else if (!visible) {
             suppressClose = false
@@ -341,7 +341,7 @@ fun HoverTooltip(
  * bottom-fading container ([TooltipCard]) instead of growing to swallow the window, the runaway a
  * long line-item breakdown (a list of many items, say) would otherwise produce.
  */
-val TooltipMaxHeight: Dp = 320.dp
+public val TooltipMaxHeight: Dp = 320.dp
 
 /**
  * The shared chrome for **every Compose hover card**: Family B (rich [HoverTooltip],
@@ -367,7 +367,7 @@ val TooltipMaxHeight: Dp = 320.dp
  * Supply your own inner padding in [content]; the card adds none.
  */
 @Composable
-fun TooltipCard(
+public fun TooltipCard(
     modifier: Modifier = Modifier,
     maxWidth: Dp = 240.dp,
     maxHeight: Dp = TooltipMaxHeight,
@@ -479,7 +479,7 @@ fun TooltipCard(
  * otherwise it is drawn beveled over the content and no border is set.
  */
 @Composable
-fun TooltipCardSurface(
+public fun TooltipCardSurface(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surface,
     borderColor: Color = MaterialTheme.colorScheme.outline,

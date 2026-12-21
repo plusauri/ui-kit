@@ -17,13 +17,13 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performMouseInput
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.Assertions.assertFalse
-import org.junit.jupiter.api.Assertions.assertNotNull
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 /**
  * [HoverDetailOptions.resizable]: a hover card grows from its corner grip, stays open while the
@@ -36,7 +36,7 @@ class HoverCardResizeTest {
     private val key = "hover-card-resize-test"
     private var options by mutableStateOf(HoverDetailOptions(sizeKey = key))
 
-    @AfterEach
+    @AfterTest
     fun forget() = HoverCardSizes.clear()
 
     private fun ComposeUiTest.cardShown() =

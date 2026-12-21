@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
  *
  * Switch with [HoverTipDepth], the one global value; nothing else reads a depth.
  */
-enum class TipDepth(
+public enum class TipDepth(
     /** Compose [androidx.compose.material3.Surface] shadow for the Compose cards (Families B and C). */
     internal val composeShadow: Dp,
     /** Top-of-card white wash, as alpha; 0 draws no sheen. */
@@ -50,7 +50,7 @@ enum class TipDepth(
  * `DrawScope` that cannot read a local, and a state read there still invalidates the draw — so a
  * change here repaints every open card of every family. A settings toggle can bind to it directly.
  */
-var HoverTipDepth: TipDepth by mutableStateOf(TipDepth.Raised)
+public var HoverTipDepth: TipDepth by mutableStateOf(TipDepth.Raised)
 
 /**
  * Face gradient for a card spanning [top]..[bottom] px: sheen fading out by 40% of the height,
@@ -90,7 +90,7 @@ internal fun TipDepth.edgeBrush(edge: Color, top: Float, bottom: Float): Brush =
  * fall mostly downward, which reads as a soft shadow without a blur pass (a canvas blur is not
  * portable here).
  */
-fun DrawScope.drawTipShadow(
+public fun DrawScope.drawTipShadow(
     depth: TipDepth,
     x: Float,
     y: Float,
@@ -120,12 +120,12 @@ fun DrawScope.drawTipShadow(
 }
 
 /** Face gradient over a drawn card; no-op for a depth with none. */
-fun DrawScope.drawTipFace(depth: TipDepth, x: Float, y: Float, w: Float, h: Float, radius: Float) {
+public fun DrawScope.drawTipFace(depth: TipDepth, x: Float, y: Float, w: Float, h: Float, radius: Float) {
     val brush = depth.faceBrush(y, y + h) ?: return
     drawRoundRect(brush, Offset(x, y), Size(w, h), CornerRadius(radius))
 }
 
 /** 1 px edge, beveled when the depth says so. */
-fun DrawScope.drawTipEdge(depth: TipDepth, edge: Color, x: Float, y: Float, w: Float, h: Float, radius: Float) {
+public fun DrawScope.drawTipEdge(depth: TipDepth, edge: Color, x: Float, y: Float, w: Float, h: Float, radius: Float) {
     drawRoundRect(depth.edgeBrush(edge, y, y + h), Offset(x, y), Size(w, h), CornerRadius(radius), style = Stroke(1f))
 }

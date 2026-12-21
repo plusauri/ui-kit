@@ -136,8 +136,8 @@ fun SeamsPage() = PageColumn {
             orientation = CollapseOrientation.Horizontal,
             collapsed = hCollapsed,
             onToggle = { hCollapsed = !hCollapsed },
-            collapsedLabel = "Show the region",
-            expandedLabel = "Hide the region",
+            collapseLabel = "Hide the region",
+            expandLabel = "Show the region",
         )
         Placeholder("Content below", 40.dp)
     }
@@ -154,8 +154,8 @@ fun SeamsPage() = PageColumn {
                 orientation = CollapseOrientation.Vertical,
                 collapsed = vCollapsed,
                 onToggle = { vCollapsed = !vCollapsed },
-                collapsedLabel = "Show the side pane",
-                expandedLabel = "Hide the side pane",
+                collapseLabel = "Hide the side pane",
+                expandLabel = "Show the side pane",
                 onDrag = { dx -> sideWidth = (sideWidth + with(density) { dx.toDp() }).coerceIn(80.dp, 400.dp) },
             )
             Box(Modifier.weight(1f).fillMaxHeight()) { Placeholder("Main pane", 140.dp) }

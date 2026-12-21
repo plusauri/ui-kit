@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -20,7 +21,7 @@ import androidx.compose.ui.layout.positionInRoot
  * the keyboard moves into it. [NumericInput] (and so [IntegerInput] and [YearInput]) joins it
  * through [fieldFocusStop]; a host's own text fields can join with the same modifier.
  */
-class FieldFocusOrder {
+public class FieldFocusOrder {
     internal class Field {
         val focus = FocusRequester()
         var x = 0f
@@ -34,18 +35,18 @@ class FieldFocusOrder {
     internal fun remove(field: Field) { fields -= field }
 
     /** Focus the first field in reading order (top to bottom, then left to right); false when none. */
-    fun focusFirst(): Boolean {
+    public fun focusFirst(): Boolean {
         val first = fields.minWithOrNull(compareBy<Field>({ it.y }, { it.x })) ?: return false
         return runCatching { first.focus.requestFocus() }.isSuccess
     }
 }
 
 /** The region whose fields are being ordered; null outside one. */
-val LocalFieldFocusOrder = staticCompositionLocalOf<FieldFocusOrder?> { null }
+public val LocalFieldFocusOrder: ProvidableCompositionLocal<FieldFocusOrder?> = staticCompositionLocalOf<FieldFocusOrder?> { null }
 
 /** Joins the enclosing [FieldFocusOrder], if any — for a text-entry primitive's own modifier chain. */
 @Composable
-fun Modifier.fieldFocusStop(): Modifier {
+public fun Modifier.fieldFocusStop(): Modifier {
     val order = LocalFieldFocusOrder.current ?: return this
     val field = remember { FieldFocusOrder.Field() }
     DisposableEffect(order) {

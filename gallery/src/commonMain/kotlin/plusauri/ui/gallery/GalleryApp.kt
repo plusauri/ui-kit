@@ -24,10 +24,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import plusauri.ui.CopyWords
 import plusauri.ui.FadingScrollColumn
+import plusauri.ui.FocusBeacon
+import plusauri.ui.LatchedTipEscape
 import plusauri.ui.LocalCopyWords
 import plusauri.ui.LocalScrollCueWords
 import plusauri.ui.LocalYearInputWords
@@ -35,6 +43,7 @@ import plusauri.ui.PlusauriTheme
 import plusauri.ui.ScrollCueWords
 import plusauri.ui.TwoOptionToggle
 import plusauri.ui.YearInputWords
+import plusauri.ui.isWhereAmI
 import plusauri.ui.keyboardFocusRing
 
 /**
@@ -57,7 +66,13 @@ fun GalleryApp(initialDark: Boolean = false) {
             LocalScrollCueWords provides ScrollCueWords(down = "More below", up = "More above"),
             LocalYearInputWords provides YearInputWords(placeholder = "Year"),
         ) {
-            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            // The key wiring a host does ("Host hooks" page): Esc drops a latched hover card and is
+            // consumed only when one was up; a `?` that bubbles up from a focused control pulses it.
+            // A `?` with nothing focused never reaches here; the desktop window reports it.
+            val keys = Modifier
+                .onPreviewKeyEvent { ev -> ev.type == KeyEventType.KeyDown && ev.key == Key.Escape && LatchedTipEscape.escape() }
+                .onKeyEvent { ev -> ev.isWhereAmI().also { if (it) FocusBeacon.ping() } }
+            Surface(Modifier.fillMaxSize().then(keys), color = MaterialTheme.colorScheme.background) {
                 Row(Modifier.fillMaxSize()) {
                     PageList(
                         selected = selected,

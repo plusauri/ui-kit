@@ -5,6 +5,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import plusauri.ui.FocusBeacon
+import plusauri.ui.isWhereAmI
 
 /** The gallery on the desktop: `./gradlew :gallery:run`. */
 fun main() {
@@ -17,6 +19,8 @@ fun main() {
     application {
         Window(
             onCloseRequest = ::exitApplication,
+            // A `?` that reached the window found nothing focused to pulse ([FocusBeacon]).
+            onKeyEvent = { ev -> ev.isWhereAmI().also { if (it) FocusBeacon.nothingFocused() } },
             title = "ui-kit Gallery",
             state = rememberWindowState(width = 1100.dp, height = 800.dp),
         ) {

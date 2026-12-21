@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
@@ -45,18 +46,18 @@ import kotlinx.coroutines.launch
  * controls drawn with no provider (in a dialog or a preview that is not a jump destination)
  * register with nothing.
  */
-class JumpTargets {
+public class JumpTargets {
     private val shown = LinkedHashMap<String, MutableList<JumpTargetNode>>()
 
     /** The outline a landing flashes. Set by the provider from its theme. */
-    var flashColor: Color = Color.Unspecified
+    public var flashColor: Color = Color.Unspecified
 
     /** The key of the last landing, for a host (a test) to watch. */
-    var landed by mutableStateOf<String?>(null)
+    public var landed: String? by mutableStateOf<String?>(null)
         private set
 
     /** How many landings there have been, so a host can tell two landings on one key apart. */
-    var landings by mutableIntStateOf(0)
+    public var landings: Int by mutableIntStateOf(0)
         private set
 
     internal fun register(node: JumpTargetNode) {
@@ -89,7 +90,7 @@ class JumpTargets {
             ?: CompoundParts.mapNotNull { part -> shown["$key.$part"]?.first() }
 
     /** Whether [key] is on screen now. */
-    fun isShown(key: String): Boolean = nodesFor(key).isNotEmpty()
+    public fun isShown(key: String): Boolean = nodesFor(key).isNotEmpty()
 
     /**
      * Land on [keys]' first entry once it is on screen, waiting up to [frames] frames for it to
@@ -102,7 +103,7 @@ class JumpTargets {
      * later, and landing on its header in the meantime would be landing short. Returns the key it
      * landed on, or null when none showed.
      */
-    suspend fun land(keys: List<String>, frames: Int = 8): String? {
+    public suspend fun land(keys: List<String>, frames: Int = 8): String? {
         if (keys.isEmpty()) return null
         repeat(frames) {
             withFrameNanos { }
@@ -133,13 +134,13 @@ private val CompoundParts = listOf(FieldTagPart.Value, FieldTagPart.Currency, Fi
  * `jumpTarget(jumpScoped(LocalJumpScope.current, key))`, and builds the keys it passes to
  * [JumpTargets.land] the same way.
  */
-val LocalJumpScope = staticCompositionLocalOf<String?> { null }
+public val LocalJumpScope: ProvidableCompositionLocal<String?> = staticCompositionLocalOf<String?> { null }
 
 /** [key] qualified by [scope]: the form a scoped row registers under. */
-fun jumpScoped(scope: String?, key: String): String = if (scope == null) key else "$scope>$key"
+public fun jumpScoped(scope: String?, key: String): String = if (scope == null) key else "$scope>$key"
 
 /** The [JumpTargets] the host provides, or null outside one. */
-val LocalJumpTargets = staticCompositionLocalOf<JumpTargets?> { null }
+public val LocalJumpTargets: ProvidableCompositionLocal<JumpTargets?> = staticCompositionLocalOf<JumpTargets?> { null }
 
 /**
  * Registers this node under [key] as a place a jump can land. [fieldTag] does this for every
@@ -148,7 +149,7 @@ val LocalJumpTargets = staticCompositionLocalOf<JumpTargets?> { null }
  * [group] ties together the nodes of one surface that share a key, such as the rows of one table,
  * so a landing takes all of them; null for a place that is one node.
  */
-fun Modifier.jumpTarget(key: String, group: Any? = null): Modifier = this then JumpTargetElement(key, group)
+public fun Modifier.jumpTarget(key: String, group: Any? = null): Modifier = this then JumpTargetElement(key, group)
 
 private data class JumpTargetElement(val key: String, val group: Any?) : ModifierNodeElement<JumpTargetNode>() {
     override fun create() = JumpTargetNode(key, group)

@@ -11,7 +11,7 @@ repositories { mavenCentral() }
 
 kotlin {
     sourceSets {
-        commonMain.dependencies { implementation("com.plusauri:ui-kit:0.7.0") }
+        commonMain.dependencies { implementation("com.plusauri:ui-kit:0.10.0") }
     }
 }
 ```
@@ -47,7 +47,7 @@ It depends on the kit and Compose only, and it provides the kit words (`KitWords
 
 The kit is published to **Maven Central** as `com.plusauri:ui-kit` (with `ui-kit-jvm`, `ui-kit-wasm-js`, `ui-kit-iosarm64`, `ui-kit-iossimulatorarm64` and `ui-kit-android` beside it). Reading it needs no account and no token: `mavenCentral()` is enough.
 
-0.6.0 is the first version on Central.
+0.6.0 is the first version on Central. What changed in each release, and how a 0.x minor bump breaks callers, is in `CHANGELOG.md`.
 
 To release, from a clean `main` (feature work committed under its own messages):
 

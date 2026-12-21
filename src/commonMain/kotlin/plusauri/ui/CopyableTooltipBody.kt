@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
  * reader knows by its color (a chart series, say, whose line and legend share it).
  */
 @Composable
-fun CopyableTooltipBody(
+public fun CopyableTooltipBody(
     title: String,
     detail: String? = null,
     modifier: Modifier = Modifier,
@@ -62,7 +62,7 @@ fun CopyableTooltipBody(
  * copy button copies the plain text.
  */
 @Composable
-fun CopyableTooltipBody(
+public fun CopyableTooltipBody(
     title: String,
     detail: AnnotatedString,
     modifier: Modifier = Modifier,
@@ -94,7 +94,7 @@ fun CopyableTooltipBody(
  * @param content  The body, stacked under the title row with the shared 4 dp spacing.
  */
 @Composable
-fun CopyableTooltipBody(
+public fun CopyableTooltipBody(
     title: String,
     copyText: () -> String,
     modifier: Modifier = Modifier,
@@ -131,10 +131,7 @@ fun CopyableTooltipBody(
                     color = LocalContentColor.current,
                     modifier = Modifier.weight(1f),
                 )
-                CopyIconButton(
-                    textToCopy = copyText,
-                    contentColor = LocalContentColor.current,
-                )
+                CopyIconButton(textToCopy = copyText)
             }
             content()
         }

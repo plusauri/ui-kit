@@ -64,10 +64,10 @@ import plusauri.ui.listKey
 import plusauri.ui.withFlagEmojiFont
 
 /** Height of a [CompactDropdownMenuItem] row. Toolbar-plate scale, not a touch target. */
-val CompactMenuItemHeight: Dp = 28.dp
+public val CompactMenuItemHeight: Dp = 28.dp
 
 /** Gap between a trigger and a [CompactMenuPlacement.BelowAnchor] menu. */
-val CompactMenuBelowGap: Dp = 2.dp
+public val CompactMenuBelowGap: Dp = 2.dp
 
 /**
  * Where a [CompactDropdownMenu] sits relative to its parent Box.
@@ -81,16 +81,16 @@ val CompactMenuBelowGap: Dp = 2.dp
  *   is an extra nudge (pass [CompactMenuAboveOffset]). For triggers on the window's bottom edge, such
  *   as a bottom toolbar, where a menu opened below would be clamped back over its own trigger.
  */
-enum class CompactMenuPlacement { AnchorOffset, BelowAnchor, EndAnchor, AboveAnchor }
+public enum class CompactMenuPlacement { AnchorOffset, BelowAnchor, EndAnchor, AboveAnchor }
 
 /** [CompactMenuPlacement.BelowAnchor] with the shared 2 dp gap. */
-val CompactMenuBelowOffset: DpOffset = DpOffset(0.dp, CompactMenuBelowGap)
+public val CompactMenuBelowOffset: DpOffset = DpOffset(0.dp, CompactMenuBelowGap)
 
 /** [CompactMenuPlacement.AboveAnchor] with the shared 2 dp gap. */
-val CompactMenuAboveOffset: DpOffset = DpOffset(0.dp, -CompactMenuBelowGap)
+public val CompactMenuAboveOffset: DpOffset = DpOffset(0.dp, -CompactMenuBelowGap)
 
 /** [CompactMenuPlacement.EndAnchor] with the shared 2 dp gap. */
-val CompactMenuEndOffset: DpOffset = DpOffset(CompactMenuBelowGap, 0.dp)
+public val CompactMenuEndOffset: DpOffset = DpOffset(CompactMenuBelowGap, 0.dp)
 
 /**
  * A context menu at desktop density.
@@ -117,7 +117,7 @@ val CompactMenuEndOffset: DpOffset = DpOffset(CompactMenuBelowGap, 0.dp)
  * @param onKeyEvent a caller's own keys, asked before the built-in row navigation; true = consumed.
  */
 @Composable
-fun CompactDropdownMenu(
+public fun CompactDropdownMenu(
     expanded: Boolean,
     onDismissRequest: () -> Unit,
     offset: DpOffset = DpOffset.Zero,
@@ -187,7 +187,7 @@ fun CompactDropdownMenu(
  * reach the menu. The test clock places a popup at once, so a test passes either way; this is the
  * fix for what only the live window shows.
  */
-suspend fun FocusRequester.requestFocusOncePlaced(hasFocus: () -> Boolean) {
+public suspend fun FocusRequester.requestFocusOncePlaced(hasFocus: () -> Boolean) {
     repeat(PopupFocusFrames) {
         if (hasFocus()) return
         runCatching { requestFocus() }
@@ -209,7 +209,7 @@ private const val PopupFocusFrames = 6
  * @param modifier applied to the row column, ahead of its padding — the popup's focus and keys.
  */
 @Composable
-fun CompactMenuPanel(
+public fun CompactMenuPanel(
     modifier: Modifier = Modifier,
     maxHeight: Dp = Dp.Unspecified,
     content: @Composable ColumnScope.() -> Unit,
@@ -247,7 +247,7 @@ fun CompactMenuPanel(
  * look like a card.
  */
 @Composable
-fun CompactDropdownMenuItem(
+public fun CompactDropdownMenuItem(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,

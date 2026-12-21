@@ -1,5 +1,6 @@
 package plusauri.ui
 
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -13,25 +14,25 @@ import androidx.compose.ui.graphics.vector.ImageVector
 // unnamed controls, which a test notices, instead of English in a French window, which nobody does.
 
 /** What [FadingScrollColumn]'s page-up and page-down cues call themselves, on hover and to a screen reader. */
-class ScrollCueWords(val down: String, val up: String)
+public class ScrollCueWords(public val down: String, public val up: String)
 
 /** The words for [ScrollCueWords]; see the note at the top of this file. */
-val LocalScrollCueWords = staticCompositionLocalOf { ScrollCueWords(down = "", up = "") }
+public val LocalScrollCueWords: ProvidableCompositionLocal<ScrollCueWords> = staticCompositionLocalOf { ScrollCueWords(down = "", up = "") }
 
 /**
  * What [CopyIconButton] says: [copy] names the button, [copied] names the check it briefly shows after
  * a copy, and [hint] is its hover tip.
  */
-class CopyWords(val copy: String, val copied: String, val hint: String)
+public class CopyWords(public val copy: String, public val copied: String, public val hint: String)
 
 /** The words for [CopyWords]; see the note at the top of this file. */
-val LocalCopyWords = staticCompositionLocalOf { CopyWords(copy = "", copied = "", hint = "") }
+public val LocalCopyWords: ProvidableCompositionLocal<CopyWords> = staticCompositionLocalOf { CopyWords(copy = "", copied = "", hint = "") }
 
 /** The glyph [CopyIconButton] draws at rest. A host may provide its own branded copy glyph. */
-val LocalCopyGlyph = staticCompositionLocalOf<ImageVector> { Icons.Default.ContentCopy }
+public val LocalCopyGlyph: ProvidableCompositionLocal<ImageVector> = staticCompositionLocalOf<ImageVector> { Icons.Default.ContentCopy }
 
 /** What an empty [YearInput] says before anything is typed. */
-class YearInputWords(val placeholder: String)
+public class YearInputWords(public val placeholder: String)
 
 /** The words for [YearInputWords]; see the note at the top of this file. */
-val LocalYearInputWords = staticCompositionLocalOf { YearInputWords(placeholder = "") }
+public val LocalYearInputWords: ProvidableCompositionLocal<YearInputWords> = staticCompositionLocalOf { YearInputWords(placeholder = "") }

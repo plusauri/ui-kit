@@ -19,13 +19,13 @@ import androidx.compose.ui.focus.focusRequester
  *
  * Taken once. A control that composes later — the reader navigates back — does not take it again.
  */
-class FocusHandoff {
-    var pending by mutableStateOf(false)
+public class FocusHandoff {
+    public var pending: Boolean by mutableStateOf(false)
         private set
 
-    fun request() { pending = true }
+    public fun request() { pending = true }
 
-    fun taken() { pending = false }
+    public fun taken() { pending = false }
 }
 
 /**
@@ -33,7 +33,7 @@ class FocusHandoff {
  * node is a wrapper. Null is a no-op, so a caller can pass a handoff that only some hosts have.
  */
 @Composable
-fun Modifier.takesFocusHandoff(handoff: FocusHandoff?): Modifier {
+public fun Modifier.takesFocusHandoff(handoff: FocusHandoff?): Modifier {
     if (handoff == null) return this
     val requester = remember { FocusRequester() }
     val pending = handoff.pending

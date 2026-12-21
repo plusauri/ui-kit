@@ -37,13 +37,9 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.ui.unit.Dp
-import plusauri.ui.CollapsibleChromeColors
-import plusauri.ui.CollapsibleHeaderChrome
-import plusauri.ui.collapsibleChromeColors
-import plusauri.ui.fieldTag
 
 /** Shared defaults for [CollapsibleSection]. */
-object CollapsibleSectionDefaults {
+internal object CollapsibleSectionDefaults {
     /**
      * Gap between the header bar and the content it reveals.
      *
@@ -53,7 +49,7 @@ object CollapsibleSectionDefaults {
      * Only the gap is shared. A call site that additionally shades or insets its body still owns
      * that, because a shaded container is a different thing from the gap under the bar.
      */
-    val ContentPadding: PaddingValues = PaddingValues(top = 8.dp)
+    public val ContentPadding: PaddingValues = PaddingValues(top = 8.dp)
 }
 
 /**
@@ -80,7 +76,7 @@ private val CollapsibleHeaderMinHeight: Dp = CompactFilterChipDefaults.Height + 
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CollapsibleSection(
+public fun CollapsibleSection(
     header: String,
     expandedHeader: String = header,
     initiallyExpanded: Boolean = false,
@@ -116,9 +112,9 @@ fun CollapsibleSection(
 }
 
 /** The `stateDescription` a [CollapsibleSection]'s toggle announces while open. */
-const val SectionExpanded = "expanded"
+public const val SectionExpanded: String = "expanded"
 /** The `stateDescription` a [CollapsibleSection]'s toggle announces while closed. */
-const val SectionCollapsed = "collapsed"
+public const val SectionCollapsed: String = "collapsed"
 
 /**
  * A header bar that expands/collapses its [content]. Expanded state is driven externally.
@@ -141,7 +137,7 @@ const val SectionCollapsed = "collapsed"
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CollapsibleSection(
+public fun CollapsibleSection(
     header: String,
     isExpanded: Boolean,
     onToggle: () -> Unit,
@@ -260,7 +256,7 @@ fun CollapsibleSection(
  * 1dp outline in [color] when the chrome asks for one; a no-op for [Color.Unspecified], so the
  * saturated bars pay nothing for the pale ones needing an edge.
  */
-fun Modifier.chromeBorder(color: Color, shape: Shape): Modifier =
+public fun Modifier.chromeBorder(color: Color, shape: Shape): Modifier =
     if (color.isSpecified) border(1.dp, color, shape) else this
 
 /**
@@ -274,7 +270,7 @@ fun Modifier.chromeBorder(color: Color, shape: Shape): Modifier =
  * @param content  The controls to group; wrap with `fillMaxWidth()` when the group is width-bounded.
  */
 @Composable
-fun ControlGroup(
+public fun ControlGroup(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -302,4 +298,4 @@ fun ControlGroup(
  * This is for a plain stack. A stack with drag handles *between* its sections wants a wider gap
  * (8 dp), since there the gap is an affordance as well as a separator.
  */
-val CollapsibleStackGap = 4.dp
+public val CollapsibleStackGap: Dp = 4.dp

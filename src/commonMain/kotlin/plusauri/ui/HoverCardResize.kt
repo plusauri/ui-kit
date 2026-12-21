@@ -14,12 +14,12 @@ import androidx.compose.ui.unit.dp
  * Not persisted: a size is a reading adjustment for the content in front of the reader now, and
  * a remembered giant card on next launch would be a surprise rather than a convenience.
  */
-object HoverCardSizes {
+internal object HoverCardSizes {
     private val sizes = mutableStateMapOf<Any, DpSize>()
 
-    operator fun get(key: Any): DpSize? = sizes[key]
+    public operator fun get(key: Any): DpSize? = sizes[key]
 
-    operator fun set(key: Any, size: DpSize) {
+    public operator fun set(key: Any, size: DpSize) {
         sizes[key] = size
     }
 
@@ -40,12 +40,12 @@ object HoverCardSizes {
  *                   still for its duration.
  * @param onResize   The new size, on every drag step.
  */
-class TooltipCardResize(
-    val size: DpSize?,
-    val showGrip: Boolean,
-    val maxSize: DpSize,
-    val onResizing: (Boolean) -> Unit,
-    val onResize: (DpSize) -> Unit,
+public class TooltipCardResize(
+    public val size: DpSize?,
+    public val showGrip: Boolean,
+    internal val maxSize: DpSize,
+    internal val onResizing: (Boolean) -> Unit,
+    public val onResize: (DpSize) -> Unit,
 )
 
 /** Smallest a hover card can be dragged to — enough for a title row and a line or two. */
