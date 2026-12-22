@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.ClipboardManager
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -109,4 +110,22 @@ public fun CopyIconButton(
             }
         }
     }
+}
+
+/**
+ * The 0.9.x signature, kept only so jars compiled against kit 0.9.x or earlier still link: they call
+ * this JVM method by name, and dropping `contentColor` (which the button never used) renamed it.
+ * Hidden, so no new code can call it; it forwards to the [CopyIconButton] above.
+ */
+@Deprecated("contentColor was never used; call CopyIconButton without it.", level = DeprecationLevel.HIDDEN)
+@Composable
+public fun CopyIconButton(
+    textToCopy: () -> String,
+    modifier: Modifier = Modifier,
+    contentDescription: String = LocalCopyWords.current.copy,
+    copiedDescription: String = LocalCopyWords.current.copied,
+    @Suppress("UNUSED_PARAMETER") contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    onCopied: () -> Unit = {},
+) {
+    CopyIconButton(textToCopy, modifier, contentDescription, copiedDescription, onCopied)
 }

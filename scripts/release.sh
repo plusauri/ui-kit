@@ -20,7 +20,7 @@ REPO=ui-kit
 GROUP=com.plusauri
 VERSION_SED='^version = "\(.*\)"$'
 version_line() { echo "version = \"$1\""; }
-TESTS="jvmTest"
+TESTS="jvmTest checkHostLinkage"
 ARTIFACTS=(ui-kit ui-kit-jvm ui-kit-android ui-kit-wasm-js ui-kit-iosarm64 ui-kit-iossimulatorarm64)
 
 # ---- Everything below is the same in ui-kit and loquilis; only the block above differs. ----

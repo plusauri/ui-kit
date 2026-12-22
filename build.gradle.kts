@@ -82,6 +82,20 @@ tasks.named<Test>("jvmTest") {
     systemProperty("apple.awt.UIElement", "true")
 }
 
+// Do the host jars already on Maven Central still link against this build? Compiling the
+// hosts from source cannot tell: a change that renames a JVM method breaks the jar they shipped. Runs
+// with the tests in scripts/release.sh, so a release that would break a host stops before it is tagged.
+tasks.register<Exec>("checkHostLinkage") {
+    group = "verification"
+    description = "Checks every kit reference in the latest published host jars against this build's JVM jar."
+    val jar = tasks.named<Jar>("jvmJar").flatMap { it.archiveFile }
+    inputs.file(jar)
+    executable = "python3"
+    argumentProviders.add(CommandLineArgumentProvider {
+        listOf("-I", layout.projectDirectory.file("scripts/check-host-linkage.py").asFile.path, jar.get().asFile.path)
+    })
+}
+
 /**
  * Maven Central, as `com.plusauri:ui-kit`. Central wants a full POM and a signature on every file.
  * The release workflow supplies the Central user token and the signing key from `plusauri/ui-kit`'s

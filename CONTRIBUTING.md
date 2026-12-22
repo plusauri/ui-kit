@@ -19,6 +19,7 @@ CI runs the first line on every push and pull request. Those two commands need n
 - **A new control appears in the gallery.** It joins its family's page in `gallery/src/commonMain/kotlin/plusauri/ui/gallery/GalleryPage.kt`, or gets a page of its own. `GalleryPagesComposeTest` composes the first view of every page in light and dark mode.
 - **Public is a choice.** The build runs in Kotlin's explicit API mode, so every declaration says `public` or `internal`. A helper only the kit uses is `internal`; a public declaration has KDoc that says what a host does with it.
 - **A change a caller can see goes in `CHANGELOG.md`**, under the next version, with anything that breaks a caller marked as breaking.
+- **A shipped host jar must keep linking.** Hosts call the kit by JVM name, fixed when they were compiled, so removing or renaming a public declaration, or changing a parameter list, can break a host release that compiles fine from source. `./gradlew checkHostLinkage` (`scripts/check-host-linkage.py`) checks the latest published host jars against the build, and the release runs it. When it fails, keep the old signature as a `@Deprecated(level = DeprecationLevel.HIDDEN)` overload until the hosts have released against the new one.
 - **A control's tests move with it**, in `src/jvmTest`.
 - **American English** in code, comments and docs.
 

@@ -2,6 +2,16 @@
 
 What changed for a caller in each release. Versions are semver; while the kit is `0.x`, a minor bump may break callers, and the entry says how.
 
+## 0.10.1
+
+**Fixed**
+
+- Jars compiled against 0.9.x or earlier that call `CopyIconButton` link again. 0.10.0 dropped its unused `contentColor`, which renamed the function on the JVM, so a host jar built against 0.9.x threw `NoSuchMethodError` from its copy buttons. The old signature is back as a hidden, deprecated overload that forwards to the current one; source callers see no change.
+
+**Other**
+
+- `scripts/release.sh` now runs `./gradlew checkHostLinkage` with the tests: every kit class, method and field referenced by the latest host jars on Maven Central must exist in the new build, or the release stops before it is tagged.
+
 ## 0.10.0
 
 The public API is now deliberate: the build runs in Kotlin's explicit API mode, so every declaration says `public` or `internal`, and every public one has KDoc.

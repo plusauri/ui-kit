@@ -592,9 +592,9 @@ public fun HoverDetailPopup(
             val toward = flightGrace != null && card != null && anchor != null &&
                 (latched || isHeadingToward(Offset(anchor.left + pointerPos.value.x, anchor.top + pointerPos.value.y), lastDelta.value, card, horizontalOnly = parked))
             if (toward) {
-                flight!!.declare(flightKey, card!!, Offset(anchor!!.left + pointerPos.value.x, anchor.top + pointerPos.value.y))
+                flight!!.declare(flightKey, card, Offset(anchor.left + pointerPos.value.x, anchor.top + pointerPos.value.y))
                 try {
-                    delay(flightGrace!!)
+                    delay(flightGrace)
                     // Reaching here means the pointer did not arrive (arrival re-keys on
                     // `popupHovered` and cancels this), and the card goes the way it would have.
                     visible = false
