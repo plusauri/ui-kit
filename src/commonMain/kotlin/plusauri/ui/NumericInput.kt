@@ -701,13 +701,24 @@ public fun Double.toNumericDisplay(
         val s = v.toString()
         when {
             'E' in s || 'e' in s -> {
-                // Scientific notation (large or very small value): surface the integer part.
-                if (longSafe) v.toLong().toString() else s
+                // Scientific notation. A large value surfaces its integer part; one below 0.001 is
+                // written out, or 0.00078 reads as 0.
+                when {
+                    absValue < 1.0 -> v.writtenOutBelowOne(effectiveDecimalPlaces ?: 10)
+                    longSafe -> v.toLong().toString()
+                    else -> s
+                }
             }
             s.contains('.') -> s.trimEnd('0').trimEnd('.')
             else -> s
         }
     }
+}
+
+/** A value between -1 and 1, already rounded to [places] decimals, in plain digits: `7.8E-4` is `0.00078`. */
+private fun Double.writtenOutBelowOne(places: Int): String {
+    val digits = round(abs(this) * 10.0.pow(places)).toLong().toString().padStart(places, '0').trimEnd('0')
+    return (if (this < 0) "-0." else "0.") + digits
 }
 
 /** Counts total digit characters in [text], ignoring the minus sign and decimal point. */

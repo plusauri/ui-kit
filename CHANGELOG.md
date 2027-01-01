@@ -2,6 +2,12 @@
 
 What changed for a caller in each release. Versions are semver; while the kit is `0.x`, a minor bump may break callers, and the entry says how.
 
+## 0.10.2
+
+**Fixed**
+
+- `NumericInput` and `toNumericDisplay` write out a value below 0.001 (`0.00078`). It was shown as `0`.
+
 ## 0.10.1
 
 **Fixed**

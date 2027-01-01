@@ -56,4 +56,13 @@ class NumericFieldTextTest {
         assertEquals("0", numericReconciledText(0.0, "-.", allowDecimal = true))
         assertEquals("42", numericReconciledText(42.0, "41", allowDecimal = true))
     }
+
+    @Test
+    fun `a rate below a thousandth is written out, not shown as zero`() {
+        // Double prints it as 7.8E-4, which read as its integer part, 0.
+        assertEquals("0.0007808", (1.0 / 1280.8).toNumericDisplay(allowDecimal = true, maxTotalDigits = 8))
+        assertEquals("-0.0007808", (-1.0 / 1280.8).toNumericDisplay(allowDecimal = true, maxTotalDigits = 8))
+        assertEquals("0.00005", 0.00005.toNumericDisplay(allowDecimal = true))
+        assertEquals("1280.8", 1280.8.toNumericDisplay(allowDecimal = true, maxTotalDigits = 8))
+    }
 }
